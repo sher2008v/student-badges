@@ -137,7 +137,7 @@ const BADGE_CATALOG = {
 };
 
 const STUDENTS = {
-  "x7k2p9qa": { name: "آرین فروزان فرد",        earned: [], note: "", dates: {} },
+  "x7k2p9qa": { name: "آرین فروزان فرد",        earned: ['b1'], note: "", dates: {} },
   "m4t8ryn3": { name: "ابوالفضل خدری",           earned: [], note: "", dates: {} },
   "b9c2hw6e": { name: "ارشیا امیری",             earned: [], note: "", dates: {} },
   "q5v1zd8s": { name: "امیررضا جلالی اصفهان",    earned: [], note: "", dates: {} },
