@@ -16,7 +16,8 @@
 @font-face{font-family:'Vazirmatn';src:url('Vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Dooran';src:url('Dooran.woff2') format('woff2'),url('Dooran.ttf') format('truetype');font-display:swap}
 :root{--bg:#05050b;--neon:#2ef2ff;--neon2:#ff2bd6;--gold:#ffd166;--muted:#8a8fb8;--ease:cubic-bezier(.22,.61,.36,1);--sp:0;--h:0;--mx:0;--my:0;--asm:1;--rot:80}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+img,svg{-webkit-user-drag:none}
 html{background:var(--bg);scrollbar-gutter:stable}
 html.lock{overflow:hidden}
 html.lock body{touch-action:none}
@@ -72,18 +73,21 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 .slot{--c1:var(--neon);position:relative;touch-action:pan-y;min-width:0;min-height:0;transform-style:preserve-3d;will-change:transform;--asm:1;--rot:80}
 .slot.fin{--c1:var(--gold)}
 .slot.landed{will-change:auto}
-.tl{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1300px) rotateY(calc(var(--tx,0)*9deg)) rotateX(calc(var(--ty,0)*-9deg))}
+.tl{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1300px)}
+.alb.flat{transform-style:flat}
 /* ضخامت کارت: لایه‌های هم‌شکل با لبه‌ی صیقلی */
 .ly{position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,#e2e5ff,#5158b0 50%,#cfd3ff)}
 .fin .ly{background:linear-gradient(135deg,#fff3c9,#a07a26 50%,#ffe6a3)}
 .locked .ly{background:linear-gradient(135deg,#4a4f80,#171932 55%,#3c4070)}
 .pending .ly{background:linear-gradient(135deg,#27c9ff,#0a4d86 52%,#1fb8f5)}
 .bk{position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 50% 40%,#1d2150,#090a1e);transform:translateZ(-8px) rotateY(180deg);border:1px solid rgba(255,255,255,.12)}
-.fc{position:absolute;inset:0;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6svh,12px);padding:12px;color:var(--c1);transform:translateZ(6px);
-background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.15),transparent 55%),linear-gradient(165deg,#1b1e48,#0b0c22);
+.fc{position:absolute;inset:0;border-radius:20px;transform-style:preserve-3d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6svh,12px);padding:12px;color:var(--c1);transform:translateZ(6px);
+background:linear-gradient(165deg,#1b1e48,#0b0c22);
 border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px -10px color-mix(in srgb,var(--c1) 30%,transparent)}
-.fc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);opacity:0;pointer-events:none}
-.landed .fc::after{animation:gl 1.2s calc(var(--i,0)*.09s) var(--ease) both}
+.clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.glr{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 55%)}
+.gls{position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);opacity:0}
+.landed .gls{animation:gl 1.2s calc(var(--i,0)*.09s) var(--ease) both}
 @keyframes gl{0%{opacity:1;transform:translateX(-110%)}100%{opacity:0;transform:translateX(110%)}}
 .earned{cursor:pointer}
 .earned .fc{border-color:color-mix(in srgb,var(--c1) 50%,transparent)}
@@ -100,7 +104,9 @@ border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255
 .fin.pending .fc,.fin.locked .fc{color:rgba(255,209,102,.55)}
 .slot:focus-visible{outline:none}
 .slot:focus-visible .fc{outline:2px solid #fff;outline-offset:3px}
-.ar{height:54%;max-width:82%;aspect-ratio:1;flex:none;pointer-events:none}
+.ar{position:relative;transform-style:preserve-3d;height:54%;max-width:82%;aspect-ratio:1;flex:none;pointer-events:none}
+.l3{position:absolute;inset:0;transform-style:preserve-3d}
+.l3 svg{position:absolute;inset:0}
 .ar svg,.ma svg{width:100%;height:100%;display:block;overflow:visible}
 .bdg{transform:scale(1.16)}
 .pending .ar svg{animation:br 3.2s ease-in-out infinite}
@@ -119,8 +125,9 @@ border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255
 /* جزئیات بج: صفحه‌ی پایین‌آمده با ورق‌زدن */
 .md{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,3,10,.74);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .5s}
 .md.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease),visibility 0s}
-.mb{--c1:var(--neon);--c2:var(--neon2);position:relative;width:min(560px,100%);max-height:92svh;min-height:min(680px,88svh);overflow:auto;overscroll-behavior:contain;text-align:center;padding:2px 22px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:linear-gradient(170deg,#181b3d,#0a0b1c);border:1px solid rgba(255,255,255,.12);border-bottom:0;box-shadow:0 -24px 70px -20px #000;transform:translateY(var(--dy,100%));transition:transform .5s var(--ease)}
-.md.open .mb{--dy:0px}
+.mb{--c1:var(--neon);--c2:var(--neon2);position:relative;width:min(560px,100%);max-height:92svh;min-height:min(680px,88svh);overflow:auto;overscroll-behavior:contain;text-align:center;padding:2px 22px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:linear-gradient(170deg,#181b3d,#0a0b1c);border:1px solid rgba(255,255,255,.12);border-bottom:0;box-shadow:0 -24px 70px -20px #000;transform:translateY(100%);transition:transform .5s var(--ease)}
+.md.open .mb{transform:none}
+.mb.drag{will-change:transform}
 .mb.drag{transition:none}
 .mb.fin{--c1:var(--gold);--c2:#ff9f43}
 .hdl{height:26px;display:grid;place-items:center;touch-action:none;cursor:grab}
@@ -140,11 +147,11 @@ border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255
 .mc.swn{animation:swn .4s var(--ease)}.mc.swp{animation:swp .4s var(--ease)}
 @keyframes swn{from{opacity:0;transform:translateX(-34px)}}
 @keyframes swp{from{opacity:0;transform:translateX(34px)}}
-.ma{width:min(240px,52vw,30svh);aspect-ratio:1;margin:8px auto 18px;touch-action:none;cursor:grab;transform:perspective(800px) rotateY(calc(var(--tx,0)*20deg)) rotateX(calc(var(--ty,0)*-20deg));will-change:transform}
+.ma{position:relative;transform-style:preserve-3d;width:min(240px,52vw,30svh);aspect-ratio:1;margin:26px auto 12px;touch-action:none;cursor:grab;transform:perspective(800px);will-change:transform}
 .ma.pending{color:var(--neon)}
 .ma.locked{color:rgba(255,255,255,.4)}
 .mb.fin .ma.locked,.mb.fin .ma.pending{color:rgba(255,209,102,.6)}
-.dh{display:none;align-items:center;justify-content:center;gap:8px;margin:-2px 0 10px;font-size:.78rem;color:var(--muted);transition:opacity .5s}
+.dh{display:none;align-items:center;justify-content:center;gap:8px;margin:0 0 6px;font-size:.78rem;color:var(--muted);transition:opacity .5s}
 .dh svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:dhx 1.8s ease-in-out infinite}
 @keyframes dhx{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 @media(hover:none){.dh{display:flex}}
@@ -212,11 +219,11 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 <div class="bg" aria-hidden="true"><i></i></div>
 <div class="bar" aria-hidden="true"></div>
 <main id="app"></main>
-<footer>ارائه‌شده اختصاصی توسط شروین کرمی - منتورینگ امیرکبیر</footer>
+<footer>اختصاصی از شروین کرمی - منتورینگ دبیرستان امیرکبیر</footer>
 <div class="md" id="md" role="dialog" aria-modal="true" aria-label="جزئیات بج"><div class="mb" id="mb"><div class="hdl" id="hdl"><i></i></div><button class="mx" id="mx" type="button" aria-label="بستن">×</button><button class="nv l" id="mn" type="button" aria-label="بج بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nv r" id="mp" type="button" aria-label="بج قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="pg" id="pg"></div><div class="mc" id="mc"><div class="ma" id="ma"></div><p class="dh" id="dh"><svg viewBox="0 0 24 24"><path d="M5 12h14M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>بج را با انگشت بکش و بچرخان</p><p class="k" id="mk"></p><h2 id="mt"></h2><p class="dt" id="mdt"></p><p class="d" id="md2"></p><button class="sb" id="sb" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>اشتراک‌گذاری این بج</button></div></div></div>
 <button class="snd" id="snd" type="button" aria-label="صدا و لرزش"></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -277,6 +284,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
   function kick() { if (!sraf) sraf = requestAnimationFrame(sloop); }
   var barEl = document.querySelector('.bar'), bgEl = document.querySelector('.bg'), LITE = !!((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
   var FX = FINE && !RM && !LITE;
+  addEventListener('contextmenu', function (e) { if (!FINE) e.preventDefault(); });
   if (LITE) root.classList.add('lite');
   if (!FX) root.classList.add('nofx');
   if (FINE && !RM && !LITE) {
@@ -380,13 +388,38 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       bs[1].addEventListener('click', close);
       addEventListener('appinstalled', close);
       function show() {
-        if (root.classList.contains('lock')) { setTimeout(show, 2000); return; }
+        if (root.classList.contains('lock') || root.classList.contains('auto')) { setTimeout(show, 2000); return; }
         document.body.appendChild(ov); document.body.appendChild(pw); void pw.offsetWidth;
         ov.classList.add('on'); pw.classList.add('on'); shown = true; lk(1);
         bs[0].textContent = DP ? 'نصب' : 'چطور؟';
       }
       setTimeout(show, 3500);
     } catch (e) { }
+  }
+
+  /* بج را به لایه‌های جدا (هر لایه یک SVG) تقسیم می‌کند و هر لایه را در عمق سه‌بعدی می‌گذارد.
+     حرکت فقط با transform روی کل بج انجام می‌شود (روی GPU)، پس لایه‌ها هنگام کج‌شدن واقعاً از هم فاصله می‌گیرند و نیازی به رسم دوباره‌ی SVG نیست */
+  function layerize(str, zf) {
+    try {
+      var doc = new DOMParser().parseFromString(str, 'image/svg+xml'), r = doc.documentElement;
+      if (!r || r.nodeName !== 'svg' || doc.getElementsByTagName('parsererror').length) return null;
+      var NS = 'http://www.w3.org/2000/svg', box = document.createElement('div'), first = true, defs = null, kids = [], cls = r.getAttribute('class') || '';
+      box.className = 'l3';
+      [].forEach.call(r.children, function (n) { if (n.nodeName === 'defs') defs = n; else kids.push(n); });
+      if (kids.length < 2) return null;
+      kids.forEach(function (k) {
+        var sv = document.createElementNS(NS, 'svg');
+        sv.setAttribute('viewBox', r.getAttribute('viewBox') || '0 0 200 200');
+        if (cls) sv.setAttribute('class', cls);
+        if (first && defs) sv.appendChild(document.importNode(defs, true));
+        first = false;
+        sv.appendChild(document.importNode(k, true));
+        var n = +((/--n:\s*([\d.]+)/.exec(k.getAttribute('style') || '') || [0, 7])[1]);
+        sv.style.transform = 'translateZ(' + ((n - 7) * zf).toFixed(1) + 'px)' + (/\bbdg\b/.test(cls) ? ' scale(1.16)' : '');
+        box.appendChild(sv);
+      });
+      return box;
+    } catch (e) { return null; }
   }
 
   function main() {
@@ -438,27 +471,30 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     // ۳) آلبوم
     var track = document.createElement('section');
     track.className = 'track';
-    track.style.height = '500svh';
+    track.style.height = '620svh';
     track.innerHTML = '<div class="stage"><div class="hd"><h2 class="grad">آلبوم افتخارات</h2><p></p></div><div class="albw"><div class="alb"></div></div></div>';
     var st = track.querySelector('.stage'), alb = track.querySelector('.alb'), hd = track.querySelector('.hd');
     hd.querySelector('p').textContent = fa(got) + ' از ' + fa(N) + ' بج دریافت شده';
     var cards = [], lay = '';
-    var NL = FX ? 8 : 5;
+    var NL = FX ? 8 : 3;
     for (var k = 0; k < NL; k++) lay += '<i class="ly" style="transform:translateZ(' + (k * 11.9 / (NL - 1) - 7).toFixed(1) + 'px)"></i>';
 
     ids.forEach(function (id, i) {
       var d = def(id), s = stateOf(id), isF = id === FINAL, earned = s === 'earned';
       var slot = document.createElement('div');
       slot.className = 'slot ' + s + (isF ? ' fin' : '');
-      slot.innerHTML = '<div class="tl">' + lay + '<div class="bk"></div><div class="fc"><div class="ar"></div><div class="tx"><b></b><small></small></div></div></div>';
+      slot.innerHTML = '<div class="tl">' + lay + '<div class="bk"></div><div class="fc"><div class="clip"><i class="glr"></i><i class="gls"></i></div><div class="ar"></div><div class="tx"><b></b><small></small></div></div></div>';
       var tl = slot.firstChild;
-      slot.querySelector('.ar').innerHTML = earned ? (d.svg || STAR) : (s === 'pending' ? PEND : GHOST);
+      var arEl = slot.querySelector('.ar'), l3 = FX && earned && d.svg ? layerize(d.svg, 1.7) : null;
+      if (l3) arEl.appendChild(l3); else arEl.innerHTML = earned ? (d.svg || STAR) : (s === 'pending' ? PEND : GHOST);
       slot.querySelector('b').textContent = earned ? (d.title || '') : '؟؟؟';
       slot.querySelector('small').textContent = earned ? (isF ? 'بج ویژه' : '') : (s === 'pending' ? 'در انتظار دریافت' : 'قفل');
       if (earned) slot.querySelector('.tx').insertAdjacentHTML('beforeend', MORE);
       if (earned && isNew((S.dates || {})[id])) slot.querySelector('.fc').insertAdjacentHTML('beforeend', '<span class="nw">جدید</span>');
       slot.style.setProperty('--i', i);
-      var sp = spring(tl);
+      var sp = spring(tl), glr = slot.querySelector('.glr');
+      sp.pf = function (c) { tl.style.transform = 'perspective(1300px) rotateY(' + (c.x * 9).toFixed(2) + 'deg) rotateX(' + (-c.y * 9).toFixed(2) + 'deg)'; glr.style.transform = 'translate(' + (c.gx - 50).toFixed(1) + '%,' + (c.gy - 50).toFixed(1) + '%)'; };
+      sp.pf(sp.c);
       if (earned) {
         slot.tabIndex = 0; slot.setAttribute('role', 'button'); slot.setAttribute('aria-label', (d.title || '') + ' — نمایش جزئیات');
         slot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBadge(id, i, isF, slot); } });
@@ -466,31 +502,28 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       alb.appendChild(slot);
       cards.push({ el: slot, sp: sp, i: i, fin: isF, base: i * 360 / (N - 1), cx: 0, cy: 0, w: 0, h: 0, landed: false, pa: 0, nw: earned && isNew((S.dates || {})[id]), earned: earned });
     });
-    // لمس و موس برای همه‌ی کارت‌ها (از جمله بج نهایی) از یک جای واحد و با مختصات خود کارت‌ها مدیریت می‌شود
-    var hov = null, down = false, CL1 = function (v) { return Math.max(-1, Math.min(1, v)); };
+    // لمس و موس برای همه‌ی کارت‌ها (از جمله بج نهایی) یک‌جا مدیریت می‌شود. لمس با رویدادهای touch است تا وقتی مرورگر اسکرول را شروع می‌کند قطع نشود
+    var hov = null, CL1 = function (v) { return Math.max(-1, Math.min(1, v)); };
     function cardAt(x, y) {
+      var sr = st.getBoundingClientRect(), px = x - sr.left, py = y - sr.top;
       for (var k = cards.length - 1; k >= 0; k--) {
         var c = cards[k]; if (!c.landed) continue;
-        var r = c.el.getBoundingClientRect();
-        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return c;
+        if (Math.abs(px - c.cx) <= c.w / 2 && Math.abs(py - c.cy) <= c.h / 2) return c;
       }
       return null;
     }
-    function tiltCard(c, e) {
-      var r = c.el.getBoundingClientRect();
-      aim(c.sp, CL1((e.clientX - r.left) / r.width * 2 - 1), CL1((e.clientY - r.top) / r.height * 2 - 1), e.pointerType === 'mouse' ? .16 : .22);
-    }
-    function unhover(k) { if (hov) { rest(hov.sp, k); hov = null; } }
-    st.addEventListener('pointermove', function (e) {
-      if (root.classList.contains('lock') || (e.pointerType !== 'mouse' && !down)) return;
-      var c = cardAt(e.clientX, e.clientY);
+    function hoverAt(x, y, k) {
+      var c = cardAt(x, y);
       if (hov && hov !== c) rest(hov.sp, .07);
-      hov = c; if (c) tiltCard(c, e);
-    });
-    st.addEventListener('pointerdown', function (e) { down = true; var c = cardAt(e.clientX, e.clientY); if (hov && hov !== c) rest(hov.sp, .07); hov = c; if (c) tiltCard(c, e); });
-    st.addEventListener('pointerup', function (e) { down = false; if (e.pointerType !== 'mouse') unhover(.07); });
-    st.addEventListener('pointercancel', function () { down = false; unhover(.07); });
-    st.addEventListener('pointerleave', function () { down = false; if (!root.classList.contains('lock')) unhover(.07); });
+      hov = c;
+      if (c) { var sr = st.getBoundingClientRect(); aim(c.sp, CL1((x - sr.left - c.cx) / (c.w / 2)), CL1((y - sr.top - c.cy) / (c.h / 2)), k); }
+    }
+    function unhover() { if (hov) { rest(hov.sp, .07); hov = null; } }
+    st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16); });
+    st.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) unhover(); });
+    st.addEventListener('touchstart', function (e) { if (e.touches.length === 1) hoverAt(e.touches[0].clientX, e.touches[0].clientY, .24); }, { passive: true });
+    st.addEventListener('touchmove', function (e) { if (e.touches.length === 1) hoverAt(e.touches[0].clientX, e.touches[0].clientY, .24); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) { st.addEventListener(ev, unhover, { passive: true }); });
     st.addEventListener('click', function (e) { var c = cardAt(e.clientX, e.clientY); if (c && c.earned) openAt(c.i, c.el); });
     app.appendChild(track);
 
@@ -507,6 +540,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 
     // پنجره‌ی جزئیات (صفحه‌ی پایین‌آمده): ورق‌زدن بین همه‌ی بج‌ها، چرخاندن بج، اشتراک تصویر
     var md = $('md'), mb = $('mb'), ma = $('ma'), mc = $('mc'), pgEl = $('pg'), dh = $('dh'), shBtn = $('sb'), cur = 0, lastFocus = null, idle = 0, pre = 0, mo = spring(ma), imgCache = {}, drag = null;
+    mo.pf = function (c) { ma.style.transform = 'perspective(800px) rotateY(' + (c.x * 24).toFixed(2) + 'deg) rotateX(' + (-c.y * 24).toFixed(2) + 'deg)'; };
     var CLAMP = function (v) { return Math.max(-1, Math.min(1, v)); };
     ids.forEach(function (id, i) {
       var b = document.createElement('b'); b.className = stateOf(id) === 'earned' ? 'e' : '';
@@ -518,7 +552,9 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var id = ids[i], d = def(id), s = stateOf(id), isF = id === FINAL, earned = s === 'earned';
       mb.classList.toggle('fin', isF);
       ma.className = 'ma ' + s;
-      ma.innerHTML = earned ? (d.svg || STAR) : (s === 'pending' ? PEND : GHOST);
+      ma.textContent = '';
+      var l3 = earned && d.svg ? layerize(d.svg, 3.6) : null;
+      if (l3) ma.appendChild(l3); else ma.innerHTML = earned ? (d.svg || STAR) : (s === 'pending' ? PEND : GHOST);
       $('mk').textContent = isF ? 'بج ویژه‌ی پایان مسیر' : 'بج ' + fa(i + 1) + ' از ' + fa(REGULAR.length);
       $('mt').textContent = earned ? (d.title || '') : '؟؟؟';
       var fd = earned ? fmtDate((S.dates || {})[id]) : '';
@@ -536,7 +572,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       render(n, d > 0 ? 1 : -1); snd('flip'); hap(8);
     }
     function openAt(i, from) {
-      lastFocus = from; render(i, 0);
+      lastFocus = from; mb.style.transform = ''; render(i, 0);
       md.classList.add('open'); lk(1); $('mx').focus();
       snd('open'); hap(10);
       if (!FINE && !RM) {
@@ -550,7 +586,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     function closeBadge() {
       if (!md.classList.contains('open')) return;
       md.classList.remove('open'); lk(-1); clearTimeout(idle);
-      mb.classList.remove('drag'); mb.style.removeProperty('--dy'); snd('close');
+      mb.classList.remove('drag'); snd('close');
       setTimeout(function () { cards.forEach(function (c) { if (!c.el.matches(':hover')) rest(c.sp, .07); }); }, 520);
       if (lastFocus) lastFocus.focus();
     }
@@ -589,8 +625,11 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     // بستن با کشیدن دستگیره به پایین
     var hd0 = $('hdl'), y0 = null;
     hd0.addEventListener('pointerdown', function (e) { y0 = e.clientY; mb.classList.add('drag'); try { hd0.setPointerCapture(e.pointerId); } catch (x) { } });
-    hd0.addEventListener('pointermove', function (e) { if (y0 !== null) mb.style.setProperty('--dy', Math.max(0, e.clientY - y0) + 'px'); });
-    function endDrag(e) { if (y0 === null) return; var d = e.clientY - y0; y0 = null; mb.classList.remove('drag'); if (d > 110) closeBadge(); else mb.style.removeProperty('--dy'); }
+    hd0.addEventListener('pointermove', function (e) { if (y0 !== null) mb.style.transform = 'translateY(' + Math.max(0, e.clientY - y0) + 'px)'; });
+    function endDrag(e) {
+      if (y0 === null) return; var d = e.clientY - y0; y0 = null; mb.classList.remove('drag');
+      if (d > 110) { mb.style.transform = 'translateY(100%)'; closeBadge(); setTimeout(function () { mb.style.transform = ''; }, 560); } else mb.style.transform = '';
+    }
     hd0.addEventListener('pointerup', endDrag); hd0.addEventListener('pointercancel', endDrag);
 
     // اشتراک‌گذاری هر بج به‌صورت تصویر (ساخته‌شده همان لحظه روی کانواس)
@@ -609,27 +648,27 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       return Promise.all([img, fonts]).then(function (r) {
         var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
         var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b0c28'); g.addColorStop(1, '#05050b'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-        [[540, 700, 560, c1, .24], [1000, 1280, 460, c2, .14], [80, 80, 380, c2, .1]].forEach(function (a) {
+        [[540, 640, 560, c1, .24], [1000, 1280, 460, c2, .14], [80, 80, 380, c2, .1]].forEach(function (a) {
           var rg = x.createRadialGradient(a[0], a[1], 0, a[0], a[1], a[2]); rg.addColorStop(0, a[3]); rg.addColorStop(1, 'rgba(0,0,0,0)');
           x.globalAlpha = a[4]; x.fillStyle = rg; x.fillRect(0, 0, W, H);
         });
         x.fillStyle = '#fff';
         for (var k = 0; k < 80; k++) { var sx = (Math.sin(k * 12.9898 + id.length) * 43758.5453) % 1, sy = (Math.sin(k * 78.233 + 3.1) * 12543.17) % 1; x.globalAlpha = .2 + (Math.abs(sx * sy) % .5); x.fillRect(Math.abs(sx) * W, Math.abs(sy) * H, 2, 2); }
         x.globalAlpha = 1; x.direction = 'rtl'; x.textAlign = 'center';
-        // ساختار: سرتیتر ← اسم ← بج ← عنوان ← یک خط توضیح ← امضا؛ با فاصله‌های باز
-        x.font = '400 38px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = '#aab0d8'; x.fillText('یک نشان افتخار از', W / 2, 120);
+        // چیدمان متعادل: فاصله‌ی هر بخش با بخش بعد تقریباً هم‌اندازه (حدود ۹۰ تا ۱۱۰ پیکسل)
+        x.font = '400 38px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = '#aab0d8'; x.fillText('یک نشان افتخار از', W / 2, 115);
         var ng = x.createLinearGradient(240, 0, 840, 0); ng.addColorStop(0, c1); ng.addColorStop(.5, '#b69cff'); ng.addColorStop(1, c2);
-        x.font = '400 100px Dooran,Vazirmatn,Tahoma,sans-serif'; x.fillStyle = ng; x.fillText(S.name, W / 2, 245, 920);
-        x.font = '400 34px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = '#aab0d8'; x.fillText('در سیستم منتورینگ', W / 2, 345);
-        x.drawImage(r[0], W / 2 - side / 2, 420 - off0, side, side);
-        x.font = '800 84px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = ng; x.fillText(d.title || '', W / 2, 1115, 900);
+        x.font = '400 100px Dooran,Vazirmatn,Tahoma,sans-serif'; x.fillStyle = ng; x.fillText(S.name, W / 2, 235, 920);
+        x.font = '400 34px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = '#aab0d8'; x.fillText('در سیستم منتورینگ', W / 2, 330);
+        x.drawImage(r[0], W / 2 - side / 2, 390 - off0, side, side);
+        x.font = '800 84px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = ng; x.fillText(d.title || '', W / 2, 1030, 900);
         x.font = '400 34px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = '#c9cdee';
         var words = shortLine(d).split(/\s+/), lines = [], cur = '';
         words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > 800 && cur) { lines.push(cur); cur = w; } else cur = t; });
         if (cur) lines.push(cur);
         if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] += '…'; }
-        lines.forEach(function (l, k) { x.fillText(l, W / 2, 1195 + k * 52, 900); });
-        x.font = '400 26px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = 'rgba(200,205,240,.45)'; x.fillText('اختصاصی از شروین کرمی - منتورینگ دبیرستان امیرکبیر', W / 2, 1310, 960);
+        lines.forEach(function (l, k) { x.fillText(l, W / 2, 1105 + k * 52, 900); });
+        x.font = '400 26px Vazirmatn,Tahoma,sans-serif'; x.fillStyle = 'rgba(200,205,240,.45)'; x.fillText('اختصاصی از شروین کرمی - منتورینگ دبیرستان امیرکبیر', W / 2, 1290, 960);
         return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(); }, 'image/png'); });
       });
     }
@@ -654,8 +693,25 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var tw = Math.min(W * .26, 240); R = tw * 1.2; SR = tw / cards[0].w;
     }
 
-    var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, TP = 0, TV = 0, V = 0, lastY = scrollY, inited = false, cardRaf = 0;
+    var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, hdKey = -1, auto = null, autoDone = RM, allLanded = false, TP = 0, TV = 0, V = 0, lastY = scrollY, inited = false, cardRaf = 0;
     /* حرکت کارت‌ها: هر کارت با نرمی و تأخیر کوچک خودش دنبال اسکرول می‌رود و سرعت اسکرول کمی به آن‌ها انعطاف می‌دهد */
+    /* اسکرول خودکار: اولین بار که دانش‌آموز به بخش بج‌ها می‌رسد، صفحه با سرعت یکنواخت (شروع و پایان نرم) پایین می‌رود تا حرکت کارت‌ها کامل و موزون دیده شود.
+       با لمس، چرخ ماوس یا کلید، فوراً قطع می‌شود. بعد از یک بار، تا زمانی که صفحه دوباره باز نشده تکرار نمی‌شود */
+    function stopAuto(done) { if (auto) { cancelAnimationFrame(auto.raf); auto = null; root.classList.remove('auto'); } if (done) autoDone = true; }
+    function startAuto() {
+      var vh = innerHeight, y0 = scrollY, y1 = track.getBoundingClientRect().top + y0 + .8 * (track.offsetHeight - vh), dist = y1 - y0;
+      if (dist < 60) { autoDone = true; return; }
+      var dur = Math.max(5, Math.min(8.5, dist / (vh * .6))) * 1000, t0 = performance.now(), a = .15, v = 1 / (1 - a);
+      auto = { raf: 0 }; root.classList.add('auto');
+      function step(now) {
+        var t = Math.min(1, (now - t0) / dur);
+        var s = t < a ? v * t * t / (2 * a) : t <= 1 - a ? v * a / 2 + v * (t - a) : 1 - v * (1 - t) * (1 - t) / (2 * a);
+        scrollTo(0, y0 + dist * s);
+        if (t < 1 && auto) auto.raf = requestAnimationFrame(step); else stopAuto(true);
+      }
+      auto.raf = requestAnimationFrame(step);
+    }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, function () { if (auto) stopAuto(true); }, { passive: true }); });
     function poseCard(c) {
       var s = c.el.style, Pa, u, landed;
       if (!c.fin) {
@@ -675,7 +731,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
         s.transform = 'translate3d(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px,' + Z.toFixed(1) + 'px) rotateY(' + Ry.toFixed(2) + 'deg) rotateX(' + (-br * 6).toFixed(2) + 'deg) rotateZ(' + (V * -14 * (1 - u)).toFixed(2) + 'deg) scale(' + Sc.toFixed(3) + ')';
       } else {
         // بج نهایی: بعد از یک مکث ثابت، جدا از بقیه از پایین می‌آید، می‌چرخد و در جای اختصاصی خودش می‌نشیند
-        var q = cl((c.pa - .68) / .32), e = 1 - Math.pow(1 - q, 3), er = 1 - Math.pow(1 - q, 4);
+        var q = c.pa >= .9995 ? 1 : cl((c.pa - .68) / .32), e = 1 - Math.pow(1 - q, 3), er = 1 - Math.pow(1 - q, 4);
         landed = q >= 1;
         if (FX) { s.setProperty('--asm', e.toFixed(3)); s.setProperty('--rot', (q * 260).toFixed(1)); }
         if (landed !== c.landed) land(c, landed);
@@ -707,6 +763,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
         if (RM || Math.abs(d) < .0007) c.pa = TP; else { c.pa += d * (1 - Math.pow(1 - (.14 + c.i * .012 + (FX ? 0 : .05)), dt)); busy = true; }
         poseCard(c);
       });
+      var all = cards.every(function (c) { return c.landed; });
+      if (all !== allLanded) { allLanded = all; alb.classList.toggle('flat', all); }
       if (busy) cardRaf = requestAnimationFrame(cardLoop);
     }
     function upd() {
@@ -725,8 +783,11 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       }
 
       var r = track.getBoundingClientRect(), t = track.offsetHeight - vh, P = t > 0 ? cl(-r.top / t) : 0;
-      var Pa = RM ? 1 : cl(P / .8), hv = RM ? 1 : cl(Pa * 8);
-      hd.style.opacity = hv.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hv) * -24).toFixed(1) + 'px)';
+      var Pa = RM ? 1 : cl(P / .8), hv = RM ? 1 : cl(Pa * 8), dyS = y - lastY;
+      if (!inited && P >= .08) autoDone = true;
+      if (!auto && P > .12) autoDone = true;
+      if (!autoDone && !auto && P < .08 && r.top < vh * .4 && dyS > 0 && !root.classList.contains('lock')) startAuto();
+      var hk = Math.round(hv * 200); if (hk !== hdKey) { hdKey = hk; hd.style.opacity = hv.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hv) * -24).toFixed(1) + 'px)'; }
       TP = Pa;
       if (!inited) { inited = true; cards.forEach(function (c) { c.pa = Pa; }); }
       TV = Math.max(-.7, Math.min(.7, TV + (y - lastY) / vh * .9)); lastY = y;
