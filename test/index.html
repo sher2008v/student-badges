@@ -416,6 +416,13 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
         ov.classList.remove('on');
         setTimeout(function () { ov.remove(); }, 480);
       }
+      bs[0].addEventListener('click', function () {
+        snd('tap');
+        if (DP) { DP.prompt(); DP.userChoice.then(close, close); return; }
+        [].forEach.call(hid, function (n) { n.hidden = false; }); bs[0].style.display = 'none';
+      });
+      bs[1].addEventListener('click', close);
+      addEventListener('appinstalled', close);
       function show() {
         show.n = (show.n || 0) + 1;
         if (show.n < 10 && root.classList.contains('auto')) { setTimeout(show, 1500); return; }
