@@ -570,6 +570,14 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     st.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) unhover(); });
     var holdTimer = 0, touchActive = false, touchStartPt = null, touchCurPt = null, holdCard = null, suppressClick = false;
     function clearHold() { clearTimeout(holdTimer); holdTimer = 0; }
+    function activateTouch() {
+      if (!holdCard || root.classList.contains('lock') || root.classList.contains('auto')) return;
+      touchActive = true;
+      suppressClick = true;
+      holdCard.el.classList.add('touch-active');
+      hap(10);
+      hoverAt(touchCurPt.x, touchCurPt.y, .28);
+    }
     st.addEventListener('touchstart', function (e) {
       clearHold();
       if (root.classList.contains('lock') || root.classList.contains('auto') || e.touches.length !== 1) return;
@@ -580,25 +588,30 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       holdCard = c;
       touchStartPt = { x: t.clientX, y: t.clientY };
       touchCurPt = { x: t.clientX, y: t.clientY };
-      // منتظر ماندن ۱ ثانیه قبل از فعال‌شدن حالت حرکت کارت؛ تا قبل از آن صفحه عادی اسکرول می‌شود
+      // تأخیر کوتاه (220ms) تا اسکرول عمودی آزاد باشد و با حرکت کارت تداخل نداشته باشد
       holdTimer = setTimeout(function () {
         holdTimer = 0;
-        if (!holdCard || root.classList.contains('lock') || root.classList.contains('auto')) return;
-        touchActive = true;
-        suppressClick = true;
-        holdCard.el.classList.add('touch-active');
-        hap(12);
-        hoverAt(touchCurPt.x, touchCurPt.y, .28);
-      }, 1000);
+        activateTouch();
+      }, 220);
     }, { passive: true });
     st.addEventListener('touchmove', function (e) {
       if (e.touches.length !== 1) return;
       var t = e.touches[0];
       touchCurPt = { x: t.clientX, y: t.clientY };
       if (!touchActive) {
-        if (holdTimer && touchStartPt && (Math.abs(t.clientX - touchStartPt.x) > 10 || Math.abs(t.clientY - touchStartPt.y) > 10)) {
+        if (!holdTimer || !touchStartPt) return;
+        var dx = Math.abs(t.clientX - touchStartPt.x), dy = Math.abs(t.clientY - touchStartPt.y);
+        if (dy > 12 && dy > dx) {
+          // حرکت عمودی واضح یعنی کاربر قصد اسکرول دارد
           clearHold();
           holdCard = null;
+          return;
+        }
+        if (dx > 12 && dx > dy) {
+          // حرکت افقی روی کارت یعنی کاربر قصد شیب‌دادن کارت دارد
+          clearHold();
+          if (e.cancelable) e.preventDefault();
+          activateTouch();
         }
         return;
       }
@@ -609,12 +622,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       st.addEventListener(ev, function () {
         clearHold();
         if (holdCard) { holdCard.el.classList.remove('touch-active'); holdCard = null; }
-        if (touchActive) {
-          touchActive = false;
-          unhover();
-        } else {
-          unhover();
-        }
+        touchActive = false;
+        unhover();
       }, { passive: true });
     });
     st.addEventListener('click', function (e) {
@@ -811,27 +820,38 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     /* حرکت کارت‌ها: هر کارت با نرمی و تأخیر کوچک خودش دنبال اسکرول می‌رود و سرعت اسکرول کمی به آن‌ها انعطاف می‌دهد */
     /* اسکرول خودکار: اولین بار که دانش‌آموز به بخش بج‌ها می‌رسد، صفحه با سرعت یکنواخت (شروع و پایان نرم) پایین می‌رود تا حرکت کارت‌ها کامل و موزون دیده شود.
        با لمس، چرخ ماوس یا کلید، فوراً قطع می‌شود. بعد از یک بار، تا زمانی که صفحه دوباره باز نشده تکرار نمی‌شود */
+    function jumpTo(y) { try { scrollTo({ top: y, behavior: 'instant' }); } catch (e) { scrollTo(0, y); } }
+    function resetAlbum() {
+      TP = 0; TV = 0; V = 0;
+      allLanded = false; alb.classList.remove('flat');
+      cards.forEach(function (c) { c.pa = 0; c.landed = false; c.el.classList.remove('landed'); poseCard(c); });
+    }
     function stopAuto(done) { if (auto) { cancelAnimationFrame(auto.raf); clearTimeout(auto.tm); auto = null; root.classList.remove('auto', 'nolock'); syncGuard(); } if (done) autoDone = true; }
     function startAuto(fromTop) {
       if (auto) return;
-      var vh = VH, trTop = track.getBoundingClientRect().top + scrollY;
-      var pinY = fromTop ? Math.max(0, trTop) : scrollY;
-      if (fromTop && scrollY > pinY) { scrollTo(0, pinY); lastY = pinY; TP = 0; TV = 0; V = 0; cards.forEach(function (c) { c.pa = 0; c.landed = false; c.el.classList.remove('landed'); poseCard(c); }); }
-      auto = { raf: 0, tm: 0 }; root.classList.add('auto'); syncGuard();
+      var vh = VH, trTop = track.getBoundingClientRect().top + scrollY, trSpan = Math.max(1, track.offsetHeight - vh);
+      var pinY = fromTop ? Math.max(0, Math.min(scrollY, trTop)) : scrollY;
+      if (fromTop) {
+        if (scrollY > pinY + 1) jumpTo(pinY);
+        lastY = pinY;
+        resetAlbum();
+      }
+      auto = { raf: 0, tm: 0, driven: !!fromTop }; root.classList.add('auto'); syncGuard();
       auto.tm = setTimeout(function () { stopAuto(true); }, 14000);
       // دو فریم صبر: اینرسی اسکرول دانش‌آموز می‌ایستد و حرکت خودکار از جای ایستاده و با شروع نرم می‌آید (بدون لرزش)
       auto.raf = requestAnimationFrame(function () {
         if (!auto) return;
-        if (scrollY > pinY + 2) scrollTo(0, pinY);
+        if (auto.driven) { jumpTo(pinY); resetAlbum(); }
         auto.raf = requestAnimationFrame(function () {
           if (!auto) return;
-          if (scrollY > pinY + 2) scrollTo(0, pinY);
+          if (auto.driven) { jumpTo(pinY); resetAlbum(); }
           begin();
         });
       });
       function begin() {
         if (!auto) return;
-        var y0 = pinY, y1 = trTop + .78 * (track.offsetHeight - vh), dist = y1 - y0;
+        var y0 = auto.driven ? pinY : scrollY;
+        var y1 = trTop + .78 * trSpan, dist = y1 - y0;
         if (dist < 40) { stopAuto(true); return; }
         var dur = Math.max(2.2, Math.min(8.5, dist / (vh * .6))) * 1000, t0 = performance.now(), a = .15, v = 1 / (1 - a), chk = false;
         clearTimeout(auto.tm); auto.tm = setTimeout(function () { stopAuto(true); }, dur + 1500);
@@ -839,7 +859,18 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
           try {
             var t = Math.min(1, (now - t0) / dur);
             var sv = t < a ? v * t * t / (2 * a) : t <= 1 - a ? v * a / 2 + v * (t - a) : 1 - v * (1 - t) * (1 - t) / (2 * a);
-            scrollTo(0, y0 + dist * sv);
+            var curY = y0 + dist * sv;
+            jumpTo(curY);
+            if (auto && auto.driven) {
+              // محاسبه‌ی مستقیم پیشرفت کارت‌ها از روی زمان انیمیشن خودکار؛
+              // در وب‌اپ شیائومی حتی اگر اسکرول مرورگر با تأخیر یا پرش کار کند، همه ۶ بج از ابتدا و کامل انیمیشن می‌گیرند.
+              var pNow = cl((curY - trTop) / trSpan);
+              var paNow = RM ? 1 : cl(pNow / .8);
+              TP = paNow;
+              var hvNow = RM ? 1 : cl(paNow * 8), hkNow = Math.round(hvNow * 200);
+              if (hkNow !== hdKey) { hdKey = hkNow; hd.style.opacity = hvNow.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hvNow) * -24).toFixed(1) + 'px)'; }
+              if (!cardRaf) { cT = performance.now(); cardRaf = requestAnimationFrame(cardLoop); }
+            }
             if (!chk && t > .06) { chk = true; if (Math.abs(scrollY - y0) < 1 && dist > 100) root.classList.add('nolock'); }
             if (t < 1 && auto) auto.raf = requestAnimationFrame(step); else stopAuto(true);
           } catch (e) { stopAuto(true); }
@@ -925,12 +956,18 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var r = track.getBoundingClientRect(), t = track.offsetHeight - vh, P = t > 0 ? cl(-r.top / t) : 0;
       var Pa = RM ? 1 : cl(P / .8), hv = RM ? 1 : cl(Pa * 8), dyS = y - lastY;
       if (dyS !== 0) dirDown = dyS > 0;
-      if (!inited && P >= .45) autoDone = true;
+      if (auto && auto.driven) {
+        lastY = y;
+        return;
+      }
+      if (!inited && P >= .75) autoDone = true;
       if (!auto && P >= .75) autoDone = true;
       if (!autoDone && !auto && P < .75 && r.top < vh * .85 && dyS > 0 && !root.classList.contains('lock')) {
-        var overshot = prevP < .08 && P >= .12;
-        startAuto(overshot);
-        if (overshot) { P = 0; Pa = 0; hv = 0; }
+        startAuto(true);
+        prevP = 0;
+        lastY = scrollY;
+        inited = true;
+        return;
       }
       prevP = P;
       var hk = Math.round(hv * 200); if (hk !== hdKey) { hdKey = hk; hd.style.opacity = hv.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hv) * -24).toFixed(1) + 'px)'; }
