@@ -156,8 +156,8 @@ border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255
 .dh{display:none;align-items:center;justify-content:center;gap:8px;margin:0 0 6px;font-size:.8rem;color:#8ff6ff;transition:opacity .5s}
 .dh span{text-shadow:0 0 12px rgba(46,242,255,.55);animation:dhp 2.4s ease-in-out infinite}
 @keyframes dhp{0%,100%{opacity:.5}50%{opacity:1}}
-.dh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;animation:dho 2.2s linear infinite}
-@keyframes dho{from{transform:rotate(0) translateX(4px) rotate(0)}to{transform:rotate(360deg) translateX(4px) rotate(-360deg)}}
+.dh svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;animation:dho 2.2s linear infinite}
+@keyframes dho{from{transform:rotate(0) translateX(3px) rotate(0)}to{transform:rotate(360deg) translateX(3px) rotate(-360deg)}}
 @media(hover:none){.dh{display:flex}}
 .dh.gone{opacity:0}
 .mb .k{margin:0;font-size:.85rem;color:var(--c1)}
@@ -225,10 +225,10 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 <main id="app"></main>
 <noscript><p style="color:#fff;text-align:center;padding:40px">برای دیدن این صفحه، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 <footer>اختصاصی از شروین کرمی - منتورینگ دبیرستان امیرکبیر</footer>
-<div class="md" id="md" role="dialog" aria-modal="true" aria-label="جزئیات بج"><div class="mb" id="mb"><div class="hdl" id="hdl"><i></i></div><button class="mx" id="mx" type="button" aria-label="بستن">×</button><button class="nv l" id="mn" type="button" aria-label="بج بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nv r" id="mp" type="button" aria-label="بج قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="pg" id="pg"></div><div class="mc" id="mc"><div class="ma" id="ma"></div><p class="dh" id="dh"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>بج را با انگشت بکش و بچرخان</span></p><p class="k" id="mk"></p><h2 id="mt"></h2><p class="dt" id="mdt"></p><p class="d" id="md2"></p><button class="sb" id="sb" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>اشتراک‌گذاری این بج</button></div></div></div>
+<div class="md" id="md" role="dialog" aria-modal="true" aria-label="جزئیات بج"><div class="mb" id="mb"><div class="hdl" id="hdl"><i></i></div><button class="mx" id="mx" type="button" aria-label="بستن">×</button><button class="nv l" id="mn" type="button" aria-label="بج بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nv r" id="mp" type="button" aria-label="بج قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="pg" id="pg"></div><div class="mc" id="mc"><div class="ma" id="ma"></div><p class="dh" id="dh"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/><path d="M9.5 6.5L12 4l2.5 2.5M9.5 17.5L12 20l2.5-2.5M6.5 9.5L4 12l2.5 2.5M17.5 9.5L20 12l-2.5 2.5"/></svg><span>بج را با انگشت بکش و بچرخان</span></p><p class="k" id="mk"></p><h2 id="mt"></h2><p class="dt" id="mdt"></p><p class="d" id="md2"></p><button class="sb" id="sb" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>اشتراک‌گذاری این بج</button></div></div></div>
 <button class="snd" id="snd" type="button" aria-label="صدا و لرزش"></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=14"></script>
+<script src="data.js?v=15"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -309,7 +309,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       if (AC.state === 'suspended') AC.resume();
       var o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime, f = SND[t] || SND.tap;
       o.type = 'sine'; o.frequency.setValueAtTime(f[0], n); o.frequency.exponentialRampToValueAtTime(f[1], n + .09);
-      g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.05, n + .015); g.gain.exponentialRampToValueAtTime(.0001, n + .14);
+      g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.22, n + .015); g.gain.exponentialRampToValueAtTime(.0001, n + .18);
       o.connect(g); g.connect(AC.destination); o.start(n); o.stop(n + .16);
     } catch (e) { }
   }
@@ -403,7 +403,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       pw.innerHTML = '<b>افتخاراتت را همیشه دم‌دست داشته باش</b><p>با یک بار ذخیره‌کردن، سایت مثل یک برنامه روی صفحه‌ی اصلی گوشی‌ات می‌نشیند و با یک لمس، تمام‌صفحه باز می‌شود. دیگر لازم نیست دنبال لینک بگردی و برای نصبش نیازی به فروشگاه نیست.</p><ol hidden>' + steps + '</ol><p hidden style="margin-top:8px;color:#9ba0c8">اگر لینک را داخل یک پیام‌رسان باز کرده‌ای، اول آن را در ' + (ios ? 'Safari' : 'Chrome') + ' باز کن.</p><div class="bt"><button class="p" type="button"></button><button type="button">بعداً</button></div>';
       var bs = pw.querySelectorAll('button'), hid = pw.querySelectorAll('[hidden]');
       var ov = document.createElement('div'), shown = false; ov.className = 'pwo';
-      function close() { pw.classList.remove('on'); ov.classList.remove('on'); if (shown) { shown = false; lk(-1); } setTimeout(function () { ov.remove(); }, 700); try { localStorage.setItem('pwa', Date.now()); } catch (e) { } setTimeout(function () { pw.remove(); }, 700); }
+      function close() { pw.classList.remove('on'); ov.classList.remove('on'); if (shown) { shown = false; lk(-1); }
+        LK = 0; root.classList.remove('lock', 'auto', 'nolock'); syncGuard(); setTimeout(function () { ov.remove(); }, 700); try { localStorage.setItem('pwa', Date.now()); } catch (e) { } setTimeout(function () { pw.remove(); }, 700); }
       bs[0].textContent = DP ? 'نصب' : 'چطور؟';
       bs[0].addEventListener('click', function () {
         snd('tap');
@@ -413,7 +414,9 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       bs[1].addEventListener('click', close);
       addEventListener('appinstalled', close);
       function show() {
-        if (root.classList.contains('lock') || root.classList.contains('auto')) { setTimeout(show, 2000); return; }
+        var tries = show.n = (show.n || 0) + 1;
+        if (tries < 8 && (LK > 0 || root.classList.contains('auto'))) { setTimeout(show, 2000); return; }
+        root.classList.remove('auto');
         document.body.appendChild(ov); document.body.appendChild(pw); void pw.offsetWidth;
         ov.classList.add('on'); pw.classList.add('on'); shown = true; lk(1);
         bs[0].textContent = DP ? 'نصب' : 'چطور؟';
