@@ -217,6 +217,13 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 .rm .stage{height:100svh}
 .rm .ns{padding:14vh 22px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* پیام نصب: لایه‌ی ثابت بالای همه، کارت پایین صفحه؛ بدون transform روی لایه‌ی لمس */
+.pwx{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom));background:rgba(3,3,10,.62);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .48s;touch-action:none}
+.pwx.on{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+.pwx .pw{position:relative;inset:auto;bottom:auto;left:auto;right:auto;width:100%;max-width:460px;margin:0;transform:translateY(40px);opacity:0;transition:transform .5s var(--ease),opacity .4s;pointer-events:auto;touch-action:auto}
+.pwx.on .pw{transform:none;opacity:1}
+.pwx button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
 </style>
 </head>
 <body>
@@ -400,18 +407,20 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       pw.className = 'pw'; pw.setAttribute('role', 'dialog'); pw.setAttribute('aria-label', 'نصب افتخارات');
       pw.innerHTML = '<b>افتخاراتت را همیشه دم‌دست داشته باش</b><p>با یک بار ذخیره‌کردن، سایت مثل یک برنامه روی صفحه‌ی اصلی گوشی‌ات می‌نشیند و با یک لمس، تمام‌صفحه باز می‌شود. دیگر لازم نیست دنبال لینک بگردی و برای نصبش نیازی به فروشگاه نیست.</p><ol hidden>' + steps + '</ol><p hidden style="margin-top:8px;color:#9ba0c8">اگر لینک را داخل یک پیام‌رسان باز کرده‌ای، اول آن را در ' + (ios ? 'Safari' : 'Chrome') + ' باز کن.</p><div class="bt"><button class="p" type="button"></button><button type="button">بعداً</button></div>';
       var bs = pw.querySelectorAll('button'), hid = pw.querySelectorAll('[hidden]');
-      var ov = document.createElement('div'); ov.className = 'pwo';
-      var guard = function (e) { if (e.cancelable) e.preventDefault(); };
-      [ov, pw].forEach(function (el) { ['touchmove', 'wheel'].forEach(function (ev) { el.addEventListener(ev, guard, { passive: false }); }); });
+      // یک لایه‌ی ثابت که هم پس‌زمینه را می‌پوشاند و هم کارت پیام را داخلش دارد؛ کارت خودش هیچ مانعی برای لمس ندارد
+      var ov = document.createElement('div'); ov.className = 'pwx';
+      ov.appendChild(pw);
+      ov.addEventListener('touchmove', function (e) { if (e.target === ov && e.cancelable) e.preventDefault(); }, { passive: false });
+      ov.addEventListener('wheel', function (e) { if (e.target === ov && e.cancelable) e.preventDefault(); }, { passive: false });
       function close() {
-        pw.classList.remove('on'); ov.classList.remove('on');
-        setTimeout(function () { ov.remove(); pw.remove(); }, 450);
+        ov.classList.remove('on');
+        setTimeout(function () { ov.remove(); }, 480);
       }
       function show() {
         show.n = (show.n || 0) + 1;
         if (show.n < 10 && root.classList.contains('auto')) { setTimeout(show, 1500); return; }
-        document.body.appendChild(ov); document.body.appendChild(pw); void pw.offsetWidth;
-        ov.classList.add('on'); pw.classList.add('on');
+        document.body.appendChild(ov); void ov.offsetWidth;
+        ov.classList.add('on');
         bs[0].textContent = DP ? 'نصب' : 'چطور؟';
       }
       setTimeout(show, 3000);
