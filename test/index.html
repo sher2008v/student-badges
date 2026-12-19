@@ -70,7 +70,8 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 .alb{gap:14px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr) 1.55fr}
 .slot:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 .alb .ar{height:46%}.alb .fin .ar{height:60%}.alb .fc{padding:8px;gap:4px}.alb .tx b{font-size:.78rem}.alb .pending .tx small{font-size:.66rem;padding:1px 8px}.alb .more{font-size:.7rem}}
-@media(max-height:720px){.hd h2{font-size:2rem}.albw{inset-block-start:calc(104px + env(safe-area-inset-top))}}
+html.short-viewport .hd h2{font-size:2rem}
+html.short-viewport .albw{inset-block-start:calc(104px + env(safe-area-inset-top))}
 .slot{--c1:var(--neon);position:relative;touch-action:pan-y;min-width:0;min-height:0;transform-style:preserve-3d;will-change:transform;--asm:1;--rot:80}
 .slot.fin{--c1:var(--gold)}
 .slot.landed{will-change:auto}
@@ -86,7 +87,7 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 background:linear-gradient(165deg,#1b1e48,#0b0c22);
 border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px -10px color-mix(in srgb,var(--c1) 30%,transparent)}
 .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.glr{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 55%)}
+.glr{position:absolute;inset:0;background:radial-gradient(circle at var(--light-x,50%) var(--light-y,50%),rgba(255,255,255,.32),rgba(255,255,255,.09) 28%,transparent 60%);pointer-events:none}
 .gls{position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);opacity:0}
 .landed .gls{animation:gl 1.2s calc(var(--i,0)*.09s) var(--ease) both}
 @keyframes gl{0%{opacity:1;transform:translateX(-110%)}100%{opacity:0;transform:translateX(110%)}}
@@ -537,7 +538,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       if (earned && isNew((S.dates || {})[id])) slot.querySelector('.fc').insertAdjacentHTML('beforeend', '<span class="nw">جدید</span>');
       slot.style.setProperty('--i', i);
       var sp = spring(tl), glr = slot.querySelector('.glr');
-      sp.pf = function (c) { tl.style.transform = 'perspective(1300px) rotateY(' + (c.x * 9).toFixed(2) + 'deg) rotateX(' + (-c.y * 9).toFixed(2) + 'deg)'; glr.style.transform = 'translate(' + (c.gx - 50).toFixed(1) + '%,' + (c.gy - 50).toFixed(1) + '%)'; };
+      sp.pf = function (c) { tl.style.transform = 'perspective(1300px) rotateY(' + (c.x * 9).toFixed(2) + 'deg) rotateX(' + (-c.y * 9).toFixed(2) + 'deg)'; glr.style.setProperty('--light-x', c.gx.toFixed(1) + '%'); glr.style.setProperty('--light-y', (c.y * 50 + 50).toFixed(1) + '%'); };
       sp.pf(sp.c);
       if (earned) {
         slot.tabIndex = 0; slot.setAttribute('role', 'button'); slot.setAttribute('aria-label', (d.title || '') + ' — نمایش جزئیات');
@@ -565,7 +566,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     function unhover() { if (hov) { rest(hov.sp, .07); hov = null; } }
     st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16); });
     st.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) unhover(); });
-    var finger = null, pulseTimer = 0;
+    var finger = null, fingerCard = null, pulseTimer = 0;
     function pulse(c, x, y) {
       if (!c) return;
       clearTimeout(pulseTimer);
@@ -580,18 +581,21 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var c = cardAt(e.clientX, e.clientY);
       if (!c) return;
       finger = e.pointerId;
+      fingerCard = c;
       try { c.el.setPointerCapture(e.pointerId); } catch (x) { }
       pulse(c, e.clientX, e.clientY);
     });
     st.addEventListener('pointermove', function (e) {
       if (finger === e.pointerId) {
         if (e.cancelable) e.preventDefault();
-        hoverAt(e.clientX, e.clientY, .3);
+        var r = st.getBoundingClientRect(), c = fingerCard, amp = c.earned ? 1 : .4;
+        aim(c.sp, amp * CL1((e.clientX - r.left - c.cx) / (c.w / 2)), amp * CL1((e.clientY - r.top - c.cy) / (c.h / 2)), .3);
       }
     }, { passive: false });
     function releaseFinger(e) {
       if (finger !== e.pointerId) return;
       finger = null;
+      fingerCard = null;
       clearTimeout(pulseTimer);
       pulseTimer = setTimeout(unhover, 180);
     }
@@ -771,6 +775,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 
     var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
     var VH = probe.offsetHeight || innerHeight, lastW = innerWidth;
+    root.classList.toggle('short-viewport', VH <= 720);
     root.style.setProperty('--vh', VH + 'px');
     var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, hdKey = -1, auto = null, autoDone = RM, allLanded = false, dirDown = true, TP = 0, TV = 0, V = 0, lastY = scrollY, inited = false, cardRaf = 0;
     /* حرکت کارت‌ها: هر کارت با نرمی و تأخیر کوچک خودش دنبال اسکرول می‌رود و سرعت اسکرول کمی به آن‌ها انعطاف می‌دهد */
@@ -846,13 +851,21 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       fxl.appendChild(hl); fxl.appendChild(b);
       setTimeout(function () { b.remove(); hl.remove(); }, 2400);
     }
+    var entryStart = null;
     function cardLoop() {
       cardRaf = 0; var busy = false, nw = performance.now(), dt = Math.min(.05, (nw - cT) / 1000) * 60; cT = nw;
+      // Limit the first entrance by elapsed time, even after a fast scroll.
+      // Background/resume must not skip the visible assembly sequence.
+      if (TP <= 0) entryStart = null;
+      if (TP > 0 && entryStart === null) entryStart = 0;
+      if (entryStart !== null) entryStart = Math.min(1, entryStart + dt / 90);
+      var target = RM ? TP : Math.min(TP, entryStart === null ? 0 : entryStart);
+      if (!RM && entryStart !== null && entryStart < 1) busy = true;
       TV *= Math.pow(.9, dt); V += (TV - V) * (1 - Math.pow(.8, dt));
       if (Math.abs(V) < .003 && Math.abs(TV) < .003) { V = 0; TV = 0; } else busy = true;
       cards.forEach(function (c) {
-        var d = TP - c.pa;
-        if (RM || Math.abs(d) < .0007) c.pa = TP; else { c.pa += d * (1 - Math.pow(1 - (.14 + c.i * .012 + (FX ? 0 : .05)), dt)); busy = true; }
+        var d = target - c.pa;
+        if (RM || Math.abs(d) < .0007) c.pa = target; else { c.pa += d * (1 - Math.pow(1 - (.14 + c.i * .012 + (FX ? 0 : .05)), dt)); busy = true; }
         poseCard(c);
       });
       var all = cards.every(function (c) { return c.landed; });
@@ -890,7 +903,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     }
     function req() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; upd(); }); }
     addEventListener('scroll', req, { passive: true });
-    addEventListener('resize', function () { var h = probe.offsetHeight || innerHeight; if (innerWidth !== lastW || Math.abs(h - VH) > 150) { lastW = innerWidth; VH = h; root.style.setProperty('--vh', VH + 'px'); geo(); } req(); });
+    addEventListener('resize', function () { var h = probe.offsetHeight || innerHeight; if (innerWidth !== lastW || Math.abs(h - VH) > 150) { lastW = innerWidth; VH = h; root.classList.toggle('short-viewport', VH <= 720); root.style.setProperty('--vh', VH + 'px'); geo(); } req(); });
     geo(); cards.forEach(poseCard); upd();
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { track.classList.toggle('off', !es[0].isIntersecting); }, { rootMargin: '120px' }).observe(track);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { geo(); upd(); });
