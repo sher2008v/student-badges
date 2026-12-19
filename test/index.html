@@ -393,35 +393,28 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var lk = document.createElement('link'); lk.rel = 'manifest'; lk.href = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/manifest+json' })); document.head.appendChild(lk);
       var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
       var mobile = window.matchMedia && (matchMedia('(hover: none)').matches || innerWidth <= 860);
-      var last = 0; try { last = +localStorage.getItem('pwa') || 0; } catch (e) { }
-      var force = /[?&]pwa=1/.test(location.search);
-      if (!force && (standalone || !mobile || Date.now() - last < 2592e5)) return;
+      if (standalone || !mobile) return;
       var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
       var steps = ios ? '<li>در Safari دکمه‌ی اشتراک‌گذاری (مربع با فلش رو به بالا) را بزن.</li><li>گزینه‌ی «Add to Home Screen» یا «افزودن به صفحه‌ی اصلی» را انتخاب کن.</li><li>روی «Add» بزن؛ تمام.</li>' : '<li>منوی ⋮ بالای مرورگر Chrome را بزن.</li><li>«Add to Home screen» یا «Install app» را انتخاب کن.</li><li>تأیید کن؛ تمام.</li>';
       var pw = document.createElement('div');
       pw.className = 'pw'; pw.setAttribute('role', 'dialog'); pw.setAttribute('aria-label', 'نصب افتخارات');
       pw.innerHTML = '<b>افتخاراتت را همیشه دم‌دست داشته باش</b><p>با یک بار ذخیره‌کردن، سایت مثل یک برنامه روی صفحه‌ی اصلی گوشی‌ات می‌نشیند و با یک لمس، تمام‌صفحه باز می‌شود. دیگر لازم نیست دنبال لینک بگردی و برای نصبش نیازی به فروشگاه نیست.</p><ol hidden>' + steps + '</ol><p hidden style="margin-top:8px;color:#9ba0c8">اگر لینک را داخل یک پیام‌رسان باز کرده‌ای، اول آن را در ' + (ios ? 'Safari' : 'Chrome') + ' باز کن.</p><div class="bt"><button class="p" type="button"></button><button type="button">بعداً</button></div>';
       var bs = pw.querySelectorAll('button'), hid = pw.querySelectorAll('[hidden]');
-      var ov = document.createElement('div'), shown = false; ov.className = 'pwo';
-      function close() { pw.classList.remove('on'); ov.classList.remove('on'); if (shown) { shown = false; lk(-1); }
-        LK = 0; root.classList.remove('lock', 'auto', 'nolock'); syncGuard(); setTimeout(function () { ov.remove(); }, 700); try { localStorage.setItem('pwa', Date.now()); } catch (e) { } setTimeout(function () { pw.remove(); }, 700); }
-      bs[0].textContent = DP ? 'نصب' : 'چطور؟';
-      bs[0].addEventListener('click', function () {
-        snd('tap');
-        if (DP) { DP.prompt(); DP.userChoice.then(close, close); return; }
-        [].forEach.call(hid, function (n) { n.hidden = false; }); bs[0].style.display = 'none';
-      });
-      bs[1].addEventListener('click', close);
-      addEventListener('appinstalled', close);
+      var ov = document.createElement('div'); ov.className = 'pwo';
+      var guard = function (e) { if (e.cancelable) e.preventDefault(); };
+      [ov, pw].forEach(function (el) { ['touchmove', 'wheel'].forEach(function (ev) { el.addEventListener(ev, guard, { passive: false }); }); });
+      function close() {
+        pw.classList.remove('on'); ov.classList.remove('on');
+        setTimeout(function () { ov.remove(); pw.remove(); }, 450);
+      }
       function show() {
-        var tries = show.n = (show.n || 0) + 1;
-        if (tries < 8 && (LK > 0 || root.classList.contains('auto'))) { setTimeout(show, 2000); return; }
-        root.classList.remove('auto');
+        show.n = (show.n || 0) + 1;
+        if (show.n < 10 && root.classList.contains('auto')) { setTimeout(show, 1500); return; }
         document.body.appendChild(ov); document.body.appendChild(pw); void pw.offsetWidth;
-        ov.classList.add('on'); pw.classList.add('on'); shown = true; lk(1);
+        ov.classList.add('on'); pw.classList.add('on');
         bs[0].textContent = DP ? 'نصب' : 'چطور؟';
       }
-      setTimeout(show, 3500);
+      setTimeout(show, 3000);
     } catch (e) { }
   }
 
