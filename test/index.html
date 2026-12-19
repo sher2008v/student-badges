@@ -58,19 +58,19 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 
 /* آلبوم */
 .track{position:relative}
-.stage{position:sticky;top:0;height:var(--vh,100svh);overflow:hidden}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .hd{position:absolute;top:calc(22px + env(safe-area-inset-top));inset-inline:0;text-align:center;z-index:5}
 .hd h2{margin:0;font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-size:clamp(2.3rem,8.5vw,3.4rem);line-height:1.5}
 .hd p{margin:2px 0 0;color:var(--muted);font-size:1rem}
-.albw{position:absolute;inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.albw{--at:160px;--ab:40px;position:absolute;top:calc(var(--at) + env(safe-area-inset-top));inset-inline:clamp(16px,4vw,40px);height:calc(var(--vh,100svh) - var(--at) - var(--ab) - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;justify-content:center}
 .alb{position:relative;width:100%;max-width:1060px;height:100%;display:grid;gap:clamp(12px,2vw,22px);grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1.05fr;perspective:1700px;perspective-origin:50% 50%}
 .slot.fin{grid-column:1/-1;justify-self:center;align-self:stretch;width:auto;height:100%;max-width:100%;aspect-ratio:1/.92}
 @media(max-width:860px){
-.albw{inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom))}
+.albw{--at:128px;--ab:34px;inset-inline:14px}
 .alb{gap:14px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr) 1.55fr}
 .slot:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 .alb .ar{height:46%}.alb .fin .ar{height:60%}.alb .fc{padding:8px;gap:4px}.alb .tx b{font-size:.78rem}.alb .pending .tx small{font-size:.66rem;padding:1px 8px}.alb .more{font-size:.7rem}}
-@media(max-height:720px){.hd h2{font-size:2rem}.albw{inset-block-start:calc(104px + env(safe-area-inset-top))}}
+@media(max-height:720px){.hd h2{font-size:2rem}.albw{--at:104px}}
 .slot{--c1:var(--neon);position:relative;touch-action:pan-y;min-width:0;min-height:0;transform-style:preserve-3d;will-change:transform;--asm:1;--rot:80}
 .slot.fin{--c1:var(--gold)}
 .slot.landed{will-change:auto}
@@ -86,7 +86,7 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 background:linear-gradient(165deg,#1b1e48,#0b0c22);
 border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px -10px color-mix(in srgb,var(--c1) 30%,transparent)}
 .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.glr{position:absolute;inset:-25%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.16),transparent 58%);transition:opacity .25s var(--ease)}.slot.touching .glr{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.34),rgba(255,255,255,.11) 36%,transparent 66%)}
+.glr{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.15),transparent 55%)}
 .gls{position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);opacity:0}
 .landed .gls{animation:gl 1.2s calc(var(--i,0)*.09s) var(--ease) both}
 @keyframes gl{0%{opacity:1;transform:translateX(-110%)}100%{opacity:0;transform:translateX(110%)}}
@@ -225,7 +225,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 .pwx.on .pw{transform:none;opacity:1}
 .pwx button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
 /* کارت‌های باز: حرکت انگشت روی آن‌ها فقط شیب می‌دهد و صفحه را اسکرول نمی‌کند */
-.slot.landed,.slot.landed *{touch-action:none!important}
+.slot.landed,.slot.landed *{touch-action:pan-y}
+.slot.landed.touch-active,.slot.landed.touch-active *{touch-action:none!important}
 </style>
 </head>
 <body>
@@ -536,7 +537,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       if (earned && isNew((S.dates || {})[id])) slot.querySelector('.fc').insertAdjacentHTML('beforeend', '<span class="nw">جدید</span>');
       slot.style.setProperty('--i', i);
       var sp = spring(tl), glr = slot.querySelector('.glr');
-      sp.pf = function (c) { tl.style.transform = 'perspective(1300px) rotateY(' + (c.x * 9).toFixed(2) + 'deg) rotateX(' + (-c.y * 9).toFixed(2) + 'deg)'; glr.style.transform = 'translate(' + (c.gx - 50).toFixed(1) + '%,' + (c.gy - 50).toFixed(1) + '%)'; };
+      sp.pf = function (c) { tl.style.transform = 'perspective(1300px) rotateY(' + (c.x * 9).toFixed(2) + 'deg) rotateX(' + (-c.y * 9).toFixed(2) + 'deg)'; glr.style.setProperty('--gx', c.gx.toFixed(1) + '%'); glr.style.setProperty('--gy', c.gy.toFixed(1) + '%'); };
       sp.pf(sp.c);
       if (earned) {
         slot.tabIndex = 0; slot.setAttribute('role', 'button'); slot.setAttribute('aria-label', (d.title || '') + ' — نمایش جزئیات');
@@ -555,50 +556,69 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       }
       return null;
     }
-    function hoverAt(x, y, k, isTouch) {
+    function hoverAt(x, y, k) {
       var c = cardAt(x, y);
-      if (hov && hov !== c) { hov.el.classList.remove('touching'); rest(hov.sp, .07); }
+      if (hov && hov !== c) { hov.el.classList.remove('touch-active'); rest(hov.sp, .07); }
       hov = c;
       if (c) {
-        if (isTouch) c.el.classList.add('touching');
-        var sr = st.getBoundingClientRect(), nx = CL1((x - sr.left - c.cx) / (c.w / 2)), ny = CL1((y - sr.top - c.cy) / (c.h / 2)), amp = c.earned ? 1 : .55;
+        var sr = st.getBoundingClientRect(), nx = CL1((x - sr.left - c.cx) / (c.w / 2)), ny = CL1((y - sr.top - c.cy) / (c.h / 2)), amp = c.earned ? 1 : .45;
         aim(c.sp, amp * nx, amp * ny, k, nx, ny);
       }
     }
-    function unhover() { if (hov) { hov.el.classList.remove('touching'); rest(hov.sp, .07); hov = null; } }
-    st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16, false); });
+    function unhover() { if (hov) { hov.el.classList.remove('touch-active'); rest(hov.sp, .07); hov = null; } }
+    st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16); });
     st.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) unhover(); });
-    var touchDrag = false, touchTapTimer = 0, touchStartPt = null, touchMoved = false;
+    var holdTimer = 0, touchActive = false, touchStartPt = null, touchCurPt = null, holdCard = null, suppressClick = false;
+    function clearHold() { clearTimeout(holdTimer); holdTimer = 0; }
     st.addEventListener('touchstart', function (e) {
+      clearHold();
       if (root.classList.contains('lock') || root.classList.contains('auto') || e.touches.length !== 1) return;
       var t = e.touches[0], c = cardAt(t.clientX, t.clientY);
-      if (!c) { touchDrag = false; return; }
-      touchDrag = true; touchMoved = false; touchStartPt = { x: t.clientX, y: t.clientY };
-      clearTimeout(touchTapTimer);
-      hoverAt(t.clientX, t.clientY, .28, true);
+      if (!c) return;
+      touchActive = false;
+      suppressClick = false;
+      holdCard = c;
+      touchStartPt = { x: t.clientX, y: t.clientY };
+      touchCurPt = { x: t.clientX, y: t.clientY };
+      // منتظر ماندن ۱ ثانیه قبل از فعال‌شدن حالت حرکت کارت؛ تا قبل از آن صفحه عادی اسکرول می‌شود
+      holdTimer = setTimeout(function () {
+        holdTimer = 0;
+        if (!holdCard || root.classList.contains('lock') || root.classList.contains('auto')) return;
+        touchActive = true;
+        suppressClick = true;
+        holdCard.el.classList.add('touch-active');
+        hap(12);
+        hoverAt(touchCurPt.x, touchCurPt.y, .28);
+      }, 1000);
     }, { passive: true });
     st.addEventListener('touchmove', function (e) {
-      if (!touchDrag) return;
-      if (e.cancelable) e.preventDefault();
       if (e.touches.length !== 1) return;
       var t = e.touches[0];
-      if (touchStartPt && (Math.abs(t.clientX - touchStartPt.x) > 8 || Math.abs(t.clientY - touchStartPt.y) > 8)) touchMoved = true;
-      hoverAt(t.clientX, t.clientY, .28, true);
+      touchCurPt = { x: t.clientX, y: t.clientY };
+      if (!touchActive) {
+        if (holdTimer && touchStartPt && (Math.abs(t.clientX - touchStartPt.x) > 10 || Math.abs(t.clientY - touchStartPt.y) > 10)) {
+          clearHold();
+          holdCard = null;
+        }
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      hoverAt(t.clientX, t.clientY, .28);
     }, { passive: false });
     ['touchend', 'touchcancel'].forEach(function (ev) {
       st.addEventListener(ev, function () {
-        if (!touchDrag) return;
-        touchDrag = false;
-        if (touchMoved) { unhover(); }
-        else if (hov) {
-          var tapped = hov;
-          clearTimeout(touchTapTimer);
-          touchTapTimer = setTimeout(function () { if (!touchDrag && hov === tapped) unhover(); }, 240);
+        clearHold();
+        if (holdCard) { holdCard.el.classList.remove('touch-active'); holdCard = null; }
+        if (touchActive) {
+          touchActive = false;
+          unhover();
+        } else {
+          unhover();
         }
       }, { passive: true });
     });
     st.addEventListener('click', function (e) {
-      if (touchMoved) { touchMoved = false; return; }
+      if (suppressClick) { suppressClick = false; return; }
       var c = cardAt(e.clientX, e.clientY);
       if (c && c.earned) openAt(c.i, c.el);
     });
