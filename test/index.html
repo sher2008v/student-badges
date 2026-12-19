@@ -22,7 +22,6 @@ html{background:var(--bg);scrollbar-gutter:stable;color-scheme:dark;overscroll-b
 html.lock{overflow:hidden}
 html.auto{overflow:hidden}
 html.auto.nolock{overflow:visible}
-html.lock body{touch-action:none}
 html,body{margin:0}
 body{font-family:'Vazirmatn',Tahoma,sans-serif;color:#eef0ff;background:transparent;overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* پس‌زمینه‌ی واحد و ثابت برای کل صفحه: هیچ مرزی بین بخش‌ها دیده نمی‌شود */
@@ -59,15 +58,15 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 
 /* آلبوم */
 .track{position:relative}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage{position:sticky;top:0;height:100svh;height:100lvh;overflow:hidden}
 .hd{position:absolute;top:calc(22px + env(safe-area-inset-top));inset-inline:0;text-align:center;z-index:5}
 .hd h2{margin:0;font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-size:clamp(2.3rem,8.5vw,3.4rem);line-height:1.5}
 .hd p{margin:2px 0 0;color:var(--muted);font-size:1rem}
-.albw{position:absolute;inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.albw{position:absolute;inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom) + (100lvh - 100svh));display:flex;justify-content:center}
 .alb{position:relative;width:100%;max-width:1060px;height:100%;display:grid;gap:clamp(12px,2vw,22px);grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1.05fr;perspective:1700px;perspective-origin:50% 50%}
 .slot.fin{grid-column:1/-1;justify-self:center;height:100%;aspect-ratio:1/.92}
 @media(max-width:860px){
-.albw{inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom))}
+.albw{inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom) + (100lvh - 100svh))}
 .alb{gap:14px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr) 1.55fr}
 .slot:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 .alb .ar{height:46%}.alb .fin .ar{height:60%}.alb .fc{padding:8px;gap:4px}.alb .tx b{font-size:.78rem}.alb .pending .tx small{font-size:.66rem;padding:1px 8px}.alb .more{font-size:.7rem}}
@@ -175,16 +174,18 @@ border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255
 .tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(190,240,255,.8);opacity:0;animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1)}}
 .sst{position:absolute;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 8px rgba(160,240,255,.8);opacity:0;transform-origin:0 50%}
-.bs{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transform:translateZ(30px)}
+.fxl{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.bs{position:absolute;width:0;height:0}
 .bs b{position:absolute;left:0;top:0;width:var(--w);height:var(--h);margin:-3px;border-radius:var(--rd,1px);animation:cf 1.9s cubic-bezier(.2,.7,.3,1) var(--dl,0s) both;box-shadow:0 0 8px currentColor}
 @keyframes cf{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:1}35%{transform:translate(calc(var(--dx)*.8),var(--dy)) rotate(calc(var(--r)*.5))}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 190px)) rotate(var(--r))}}
-.glow .fc{animation:gw 2.2s ease-out}
-@keyframes gw{0%{box-shadow:0 0 60px 8px rgba(46,242,255,.65),0 0 120px 26px rgba(143,123,255,.55)}100%{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent}}
+.hlo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(46,242,255,.5),rgba(143,123,255,.38) 52%,transparent 74%);animation:hl 2.2s ease-out both}
+@keyframes hl{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
 @keyframes nwpop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.35);opacity:1}100%{transform:scale(1)}}
 @keyframes nwp{50%{filter:brightness(1.35)}}
 .landed .nw{animation:nwpop .7s cubic-bezier(.2,1.2,.4,1) both,nwp 2s .8s ease-in-out infinite}
 .slot .nw{font-size:.8rem;padding:3px 12px;box-shadow:0 0 16px rgba(46,242,255,.65)}
 .fin .nw{box-shadow:0 0 16px rgba(255,209,102,.65)}
+@media(max-width:860px){.slot .nw{font-size:.6rem;padding:1px 7px;top:7px;inset-inline-end:7px;box-shadow:0 0 10px rgba(46,242,255,.55)}}
 .nw{animation:nwp 2s ease-in-out infinite;position:absolute;top:10px;inset-inline-end:10px;font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:99px;background:linear-gradient(90deg,var(--neon),var(--neon2));color:#05050b}
 .pwo{touch-action:none;position:fixed;inset:0;z-index:44;background:rgba(3,3,10,.62);opacity:0;transition:opacity .4s}
 .pwo.on{opacity:1}
@@ -227,7 +228,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 <div class="md" id="md" role="dialog" aria-modal="true" aria-label="جزئیات بج"><div class="mb" id="mb"><div class="hdl" id="hdl"><i></i></div><button class="mx" id="mx" type="button" aria-label="بستن">×</button><button class="nv l" id="mn" type="button" aria-label="بج بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nv r" id="mp" type="button" aria-label="بج قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="pg" id="pg"></div><div class="mc" id="mc"><div class="ma" id="ma"></div><p class="dh" id="dh"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>بج را با انگشت بکش و بچرخان</span></p><p class="k" id="mk"></p><h2 id="mt"></h2><p class="dt" id="mdt"></p><p class="d" id="md2"></p><button class="sb" id="sb" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>اشتراک‌گذاری این بج</button></div></div></div>
 <button class="snd" id="snd" type="button" aria-label="صدا و لرزش"></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=13"></script>
+<script src="data.js?v=14"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -374,7 +375,15 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     if (need === GA) return; GA = need;
     ['touchmove', 'wheel', 'keydown'].forEach(function (ev) { if (need) addEventListener(ev, stopScroll, { passive: false }); else removeEventListener(ev, stopScroll, { passive: false }); });
   }
-  function lk(d) { LK = Math.max(0, LK + d); root.classList.toggle('lock', LK > 0); syncGuard(); }
+  function lk(d) {
+    var was = LK; LK = Math.max(0, LK + d); root.classList.toggle('lock', LK > 0); syncGuard();
+    if (was === 0 && LK > 0) { // اینرسی اسکرولِ در جریان را هم می‌گیرد
+      var py = scrollY, until = performance.now() + 1500;
+      (function pin() { if (LK > 0 && performance.now() < until) { if (Math.abs(scrollY - py) > .5) scrollTo(0, py); requestAnimationFrame(pin); } })();
+    }
+    if (was > 0 && LK === 0) { var y = scrollY; requestAnimationFrame(function () { scrollTo(0, y); }); }
+  }
+  addEventListener('touchstart', function () { if (LK === 0 && root.classList.contains('lock')) { root.classList.remove('lock'); syncGuard(); } }, { passive: true });
   var DP = null;
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DP = e; });
   function installUI(S) {
@@ -385,7 +394,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
       var mobile = window.matchMedia && (matchMedia('(hover: none)').matches || innerWidth <= 860);
       var last = 0; try { last = +localStorage.getItem('pwa') || 0; } catch (e) { }
-      if (standalone || !mobile || Date.now() - last < 6048e5) return;
+      var force = /[?&]pwa=1/.test(location.search);
+      if (!force && (standalone || !mobile || Date.now() - last < 2592e5)) return;
       var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
       var steps = ios ? '<li>در Safari دکمه‌ی اشتراک‌گذاری (مربع با فلش رو به بالا) را بزن.</li><li>گزینه‌ی «Add to Home Screen» یا «افزودن به صفحه‌ی اصلی» را انتخاب کن.</li><li>روی «Add» بزن؛ تمام.</li>' : '<li>منوی ⋮ بالای مرورگر Chrome را بزن.</li><li>«Add to Home screen» یا «Install app» را انتخاب کن.</li><li>تأیید کن؛ تمام.</li>';
       var pw = document.createElement('div');
@@ -489,8 +499,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     var track = document.createElement('section');
     track.className = 'track';
     track.style.height = '620svh';
-    track.innerHTML = '<div class="stage"><div class="hd"><h2 class="grad">آلبوم افتخارات</h2><p></p></div><div class="albw"><div class="alb"></div></div></div>';
-    var st = track.querySelector('.stage'), alb = track.querySelector('.alb'), hd = track.querySelector('.hd');
+    track.innerHTML = '<div class="stage"><div class="hd"><h2 class="grad">آلبوم افتخارات</h2><p></p></div><div class="albw"><div class="alb"></div></div><div class="fxl"></div></div>';
+    var st = track.querySelector('.stage'), alb = track.querySelector('.alb'), hd = track.querySelector('.hd'), fxl = track.querySelector('.fxl');
     hd.querySelector('p').textContent = fa(got) + ' از ' + fa(N) + ' بج دریافت شده';
     var cards = [], lay = '';
     var NL = FX ? 8 : 3;
@@ -776,15 +786,17 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     function land(c, on) { c.landed = on; c.el.classList.toggle('landed', on); if (!on) rest(c.sp, .2, true); else if (c.nw && !RM) burst(c); }
     /* انیمیشن ساده‌ی بج‌های تازه (حداکثر ۷ روز از تاریخ دریافت): جرقه‌هایی که از کارت پخش می‌شوند */
     function burst(c) {
-      var b = document.createElement('div'); b.className = 'bs';
+      var b = document.createElement('div'), hl = document.createElement('div');
+      b.className = 'bs'; b.style.left = c.cx + 'px'; b.style.top = c.cy + 'px';
+      hl.className = 'hlo'; hl.style.cssText = 'left:' + c.cx + 'px;top:' + c.cy + 'px;width:' + (c.w * 2.1).toFixed(0) + 'px;height:' + (c.h * 2.1).toFixed(0) + 'px';
       var cols = ['#2ef2ff', '#8f7bff', '#ff2bd6', '#ffffff', '#7fb5ff'], n = FX ? 64 : 44;
       for (var k = 0; k < n; k++) {
         var p = document.createElement('b'), a = Math.random() * Math.PI * 2, sp = 70 + Math.random() * 190, col = cols[k % cols.length], w = 4 + Math.random() * 6, rect = Math.random() < .7;
         p.style.cssText = '--dx:' + (Math.cos(a) * sp).toFixed(0) + 'px;--dy:' + (Math.sin(a) * sp * .8 - 60).toFixed(0) + 'px;--r:' + ((Math.random() - .5) * 900).toFixed(0) + 'deg;--w:' + w.toFixed(1) + 'px;--h:' + (rect ? w * 1.9 : w).toFixed(1) + 'px;--rd:' + (rect ? '1px' : '50%') + ';--dl:' + (Math.random() * .12).toFixed(2) + 's;background:' + col + ';color:' + col;
         b.appendChild(p);
       }
-      c.top = true; c.el.style.zIndex = 900; c.el.appendChild(b); c.el.classList.add('glow');
-      setTimeout(function () { b.remove(); c.el.classList.remove('glow'); c.top = false; c.el.style.zIndex = ''; }, 2400);
+      fxl.appendChild(hl); fxl.appendChild(b);
+      setTimeout(function () { b.remove(); hl.remove(); }, 2400);
     }
     function cardLoop() {
       cardRaf = 0; var busy = false, nw = performance.now(), dt = Math.min(.05, (nw - cT) / 1000) * 60; cT = nw;
