@@ -645,7 +645,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     app.appendChild(end);
 
     // پنجره‌ی جزئیات (صفحه‌ی پایین‌آمده): ورق‌زدن بین همه‌ی بج‌ها، چرخاندن بج، اشتراک تصویر
-    var md = $('md'), mb = $('mb'), ma = $('ma'), mc = $('mc'), pgEl = $('pg'), dh = $('dh'), shBtn = $('sb'), cur = 0, lastFocus = null, idle = 0, pre = 0, mo = spring(ma), imgCache = {}, drag = null;
+    var md = $('md'), mb = $('mb'), ma = $('ma'), mc = $('mc'), pgEl = $('pg'), dh = $('dh'), shBtn = $('sb'), cur = 0, lastFocus = null, idle = 0, pre = 0, demoTms = [], mo = spring(ma), imgCache = {}, drag = null;
+    function clearDemo() { while (demoTms.length) clearTimeout(demoTms.pop()); }
     mo.pf = function (c) { ma.style.transform = 'perspective(800px) rotateY(' + (c.x * 24).toFixed(2) + 'deg) rotateX(' + (-c.y * 24).toFixed(2) + 'deg)'; };
     var CLAMP = function (v) { return Math.max(-1, Math.min(1, v)); };
     ids.forEach(function (id, i) {
@@ -681,17 +682,18 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       lastFocus = from; mb.style.transform = ''; render(i, 0);
       md.classList.add('open'); lk(1); $('mx').focus({ preventScroll: true });
       snd('open'); hap(10);
+      clearDemo();
       if (!FINE && !RM) {
         dh.classList.remove('gone');
-        setTimeout(function () { aim(mo, .8, -.25, .09); }, 550);
-        setTimeout(function () { aim(mo, -.8, .2, .09); }, 1200);
-        setTimeout(function () { if (!drag) rest(mo, .06); }, 1850);
+        demoTms.push(setTimeout(function () { if (md.classList.contains('open') && !drag) aim(mo, .8, -.25, .09); }, 550));
+        demoTms.push(setTimeout(function () { if (md.classList.contains('open') && !drag) aim(mo, -.8, .2, .09); }, 1200));
+        demoTms.push(setTimeout(function () { if (md.classList.contains('open') && !drag) rest(mo, .06); }, 1850));
       }
     }
     function openBadge(id, i, isF, from) { openAt(i, from); }
     function closeBadge() {
       if (!md.classList.contains('open')) return;
-      md.classList.remove('open'); lk(-1); clearTimeout(idle);
+      md.classList.remove('open'); lk(-1); clearTimeout(idle); clearDemo();
       mb.classList.remove('drag'); snd('close');
       setTimeout(function () { cards.forEach(function (c) { if (!c.el.matches(':hover')) rest(c.sp, .07); }); }, 520);
       if (lastFocus) lastFocus.focus({ preventScroll: true });
@@ -716,7 +718,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     ma.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse') return;
       drag = e.pointerId; try { ma.setPointerCapture(e.pointerId); } catch (x) { }
-      dh.classList.add('gone'); dragTilt(e);
+      clearDemo(); dh.classList.add('gone'); dragTilt(e);
     });
     ma.addEventListener('pointermove', function (e) { if (drag !== null && e.pointerType !== 'mouse') dragTilt(e); });
     ['pointerup', 'pointercancel'].forEach(function (ev) { ma.addEventListener(ev, function () { if (drag !== null) { drag = null; rest(mo, .06); } }); });
@@ -750,7 +752,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var svg = raw.replace('<svg ', '<svg width="' + side + '" height="' + side + '" style="--mx:0;--my:0;--asm:1;--rot:80;color:#2ef2ff" ');
       var c1 = isF ? '#ffd166' : '#2ef2ff', c2 = isF ? '#ff9f43' : '#ff2bd6';
       var fonts = Promise.all([document.fonts.load('800 70px Vazirmatn'), document.fonts.load('400 50px Dooran'), document.fonts.load('400 30px Vazirmatn')]).catch(function () { });
-      var img = new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })); });
+      var img = new Promise(function (ok, no) { var im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })); im.onload = function () { URL.revokeObjectURL(u); ok(im); }; im.onerror = function (e) { URL.revokeObjectURL(u); no(e); }; im.src = u; });
       return Promise.all([img, fonts]).then(function (r) {
         var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
         var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b0c28'); g.addColorStop(1, '#05050b'); x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -786,7 +788,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       prep(id).then(function (blob) {
         var f = new File([blob], 'badge-' + id + '.png', { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'افتخارات ' + S.name });
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.click(); a.remove();
+        var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = f.name; a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
         toast('تصویر بج ذخیره شد');
       }).catch(function (e) { if (!e || e.name !== 'AbortError') toast('ساخت تصویر ممکن نشد'); }).then(function () { shBtn.classList.remove('busy'); });
     });
@@ -816,7 +818,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
     var VH = probe.offsetHeight || innerHeight, lastW = innerWidth;
     root.style.setProperty('--vh', VH + 'px');
-    var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, hdKey = -1, auto = null, autoDone = RM, allLanded = false, dirDown = true, TP = 0, TV = 0, V = 0, lastY = scrollY, prevP = 0, inited = false, cardRaf = 0;
+    var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, hdKey = -1, auto = null, autoDone = RM, allLanded = false, dirDown = true, TP = 0, TV = 0, V = 0, lastY = scrollY, inited = false, cardRaf = 0;
     /* حرکت کارت‌ها: هر کارت با نرمی و تأخیر کوچک خودش دنبال اسکرول می‌رود و سرعت اسکرول کمی به آن‌ها انعطاف می‌دهد */
     /* اسکرول خودکار: اولین بار که دانش‌آموز به بخش بج‌ها می‌رسد، صفحه با سرعت یکنواخت (شروع و پایان نرم) پایین می‌رود تا حرکت کارت‌ها کامل و موزون دیده شود.
        با لمس، چرخ ماوس یا کلید، فوراً قطع می‌شود. بعد از یک بار، تا زمانی که صفحه دوباره باز نشده تکرار نمی‌شود */
@@ -826,7 +828,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       allLanded = false; alb.classList.remove('flat');
       cards.forEach(function (c) { c.pa = 0; c.landed = false; c.el.classList.remove('landed'); poseCard(c); });
     }
-    function stopAuto(done) { if (auto) { cancelAnimationFrame(auto.raf); clearTimeout(auto.tm); auto = null; root.classList.remove('auto', 'nolock'); syncGuard(); } if (done) autoDone = true; }
+    function stopAuto(done) { if (auto) { cancelAnimationFrame(auto.raf); clearTimeout(auto.tm); auto = null; root.classList.remove('auto', 'nolock'); syncGuard(); lastY = scrollY; } if (done) autoDone = true; }
     function startAuto(fromTop) {
       if (auto) return;
       var vh = VH, trTop = track.getBoundingClientRect().top + scrollY, trSpan = Math.max(1, track.offsetHeight - vh);
@@ -964,12 +966,10 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       if (!auto && P >= .75) autoDone = true;
       if (!autoDone && !auto && P < .75 && r.top < vh * .85 && dyS > 0 && !root.classList.contains('lock')) {
         startAuto(true);
-        prevP = 0;
         lastY = scrollY;
         inited = true;
         return;
       }
-      prevP = P;
       var hk = Math.round(hv * 200); if (hk !== hdKey) { hdKey = hk; hd.style.opacity = hv.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hv) * -24).toFixed(1) + 'px)'; }
       TP = Pa;
       inited = true;
@@ -981,6 +981,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     addEventListener('resize', function () { var h = probe.offsetHeight || innerHeight; if (innerWidth !== lastW || Math.abs(h - VH) > 150) { lastW = innerWidth; VH = h; root.style.setProperty('--vh', VH + 'px'); geo(); } req(); });
     geo(); upd(); cards.forEach(poseCard);
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { track.classList.toggle('off', !es[0].isIntersecting); }, { rootMargin: '120px' }).observe(track);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) req(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { geo(); upd(); });
     installUI(S);
   }
