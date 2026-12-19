@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#05050b">
+<meta name="theme-color" content="#0a0c24">
 <meta name="robots" content="noindex, nofollow">
 <title>افتخارات</title>
 <link rel="icon" href="icon-192.png">
@@ -25,7 +25,7 @@ html.auto.nolock{overflow:visible}
 html,body{margin:0}
 body{font-family:'Vazirmatn',Tahoma,sans-serif;color:#eef0ff;background:transparent;overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* پس‌زمینه‌ی واحد و ثابت برای کل صفحه: هیچ مرزی بین بخش‌ها دیده نمی‌شود */
-.bg{position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
+.bg{position:fixed;inset:0;height:var(--vh,100lvh);z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
 .bg::before{content:"";position:absolute;inset:-25% -10%;background:radial-gradient(55vmax 40vmax at 50% 30%,rgba(139,92,255,.17),transparent 70%),radial-gradient(45vmax 35vmax at 92% 85%,rgba(255,43,214,.11),transparent),radial-gradient(45vmax 35vmax at 8% 65%,rgba(46,242,255,.09),transparent);transform:translateY(calc(var(--sp)*-10vh))}
 .bg::after,.bg i{content:"";position:absolute;inset:-4%}
 .bg::after{background-image:radial-gradient(1.3px 1.3px at 12% 18%,#fffd,transparent),radial-gradient(1.2px 1.2px at 58% 42%,#cfeeffee,transparent),radial-gradient(1.4px 1.4px at 83% 76%,#fffc,transparent),radial-gradient(1.1px 1.1px at 33% 66%,#ffd2f8dd,transparent),radial-gradient(1px 1px at 72% 12%,#fffb,transparent),radial-gradient(1.2px 1.2px at 24% 90%,#bdf6ffcc,transparent);background-size:340px 340px;transform:translate(calc(var(--px,0)*-9px),calc(var(--py,0)*-9px))}
@@ -58,7 +58,7 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 
 /* آلبوم */
 .track{position:relative}
-.stage{position:sticky;top:0;height:100svh;height:100lvh;overflow:hidden}
+.stage{position:sticky;top:0;height:var(--vh,100svh);overflow:hidden}
 .hd{position:absolute;top:calc(22px + env(safe-area-inset-top));inset-inline:0;text-align:center;z-index:5}
 .hd h2{margin:0;font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-size:clamp(2.3rem,8.5vw,3.4rem);line-height:1.5}
 .hd p{margin:2px 0 0;color:var(--muted);font-size:1rem}
@@ -224,6 +224,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 .pwx .pw{position:relative;inset:auto;bottom:auto;left:auto;right:auto;width:100%;max-width:460px;margin:0;transform:translateY(40px);opacity:0;transition:transform .5s var(--ease),opacity .4s;pointer-events:auto;touch-action:auto}
 .pwx.on .pw{transform:none;opacity:1}
 .pwx button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+/* کارت‌های باز: حرکت انگشت روی آن‌ها فقط شیب می‌دهد و صفحه را اسکرول نمی‌کند */
+.slot.landed,.slot.landed *{touch-action:none!important}
 </style>
 </head>
 <body>
@@ -235,7 +237,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 <div class="md" id="md" role="dialog" aria-modal="true" aria-label="جزئیات بج"><div class="mb" id="mb"><div class="hdl" id="hdl"><i></i></div><button class="mx" id="mx" type="button" aria-label="بستن">×</button><button class="nv l" id="mn" type="button" aria-label="بج بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nv r" id="mp" type="button" aria-label="بج قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="pg" id="pg"></div><div class="mc" id="mc"><div class="ma" id="ma"></div><p class="dh" id="dh"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/><path d="M9.5 6.5L12 4l2.5 2.5M9.5 17.5L12 20l2.5-2.5M6.5 9.5L4 12l2.5 2.5M17.5 9.5L20 12l-2.5 2.5"/></svg><span>بج را با انگشت بکش و بچرخان</span></p><p class="k" id="mk"></p><h2 id="mt"></h2><p class="dt" id="mdt"></p><p class="d" id="md2"></p><button class="sb" id="sb" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>اشتراک‌گذاری این بج</button></div></div></div>
 <button class="snd" id="snd" type="button" aria-label="صدا و لرزش"></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=15"></script>
+<script src="data.js?v=16"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -396,7 +398,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
   function installUI(S) {
     try {
       var base = location.href.split('#')[0];
-      var man = { name: 'افتخارات ' + S.name, short_name: 'افتخارات', start_url: base, scope: base.split('?')[0].replace(/[^\/]*$/, ''), display: 'standalone', background_color: '#05050b', theme_color: '#05050b', lang: 'fa', dir: 'rtl', icons: [{ src: new URL('icon-192.png', base).href, sizes: '192x192', type: 'image/png' }, { src: new URL('icon-512.png', base).href, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] };
+      var man = { name: 'افتخارات', short_name: 'افتخارات', start_url: base, scope: base.split('?')[0].replace(/[^\/]*$/, ''), display: 'standalone', background_color: '#0a0c24', theme_color: '#0a0c24', lang: 'fa', dir: 'rtl', icons: [{ src: new URL('icon-192.png', base).href, sizes: '192x192', type: 'image/png' }, { src: new URL('icon-512.png', base).href, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] };
       var lk = document.createElement('link'); lk.rel = 'manifest'; lk.href = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/manifest+json' })); document.head.appendChild(lk);
       var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
       var mobile = window.matchMedia && (matchMedia('(hover: none)').matches || innerWidth <= 860);
@@ -469,7 +471,9 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     }
     document.title = 'افتخارات ' + S.name;
     try { history.scrollRestoration = 'manual'; } catch (e) { }
-    if (scrollY > 0) scrollTo(0, 0);
+    var touchedUser = false;
+    ['touchstart', 'wheel', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { touchedUser = true; }, { passive: true }); });
+    (function keepTop(n) { if (!touchedUser && scrollY > 0) scrollTo(0, 0); if (n < 12) setTimeout(function () { keepTop(n + 1); }, 60); })(0);
     var snb = $('snd');
     snb.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="v" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>';
     function paintSnd() { snb.classList.toggle('m', MUTE); snb.setAttribute('aria-pressed', MUTE ? 'true' : 'false'); }
@@ -555,13 +559,13 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var c = cardAt(x, y);
       if (hov && hov !== c) rest(hov.sp, .07);
       hov = c;
-      if (c) { var sr = st.getBoundingClientRect(); aim(c.sp, CL1((x - sr.left - c.cx) / (c.w / 2)), CL1((y - sr.top - c.cy) / (c.h / 2)), k); }
+      if (c) { var sr = st.getBoundingClientRect(), amp = c.earned ? 1 : .4; aim(c.sp, amp * CL1((x - sr.left - c.cx) / (c.w / 2)), amp * CL1((y - sr.top - c.cy) / (c.h / 2)), k); }
     }
     function unhover() { if (hov) { rest(hov.sp, .07); hov = null; } }
     st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16); });
     st.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) unhover(); });
     st.addEventListener('touchstart', function (e) { if (e.touches.length === 1) hoverAt(e.touches[0].clientX, e.touches[0].clientY, .24); }, { passive: true });
-    st.addEventListener('touchmove', function (e) { if (e.touches.length === 1) hoverAt(e.touches[0].clientX, e.touches[0].clientY, .24); }, { passive: true });
+    st.addEventListener('touchmove', function (e) { if (hov && e.cancelable) e.preventDefault(); }, { passive: false });
     ['touchend', 'touchcancel'].forEach(function (ev) { st.addEventListener(ev, unhover, { passive: true }); });
     st.addEventListener('click', function (e) { var c = cardAt(e.clientX, e.clientY); if (c && c.earned) openAt(c.i, c.el); });
     app.appendChild(track);
@@ -736,6 +740,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 
     var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
     var VH = probe.offsetHeight || innerHeight, lastW = innerWidth;
+    root.style.setProperty('--vh', VH + 'px');
     var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, hdKey = -1, auto = null, autoDone = RM, allLanded = false, dirDown = true, TP = 0, TV = 0, V = 0, lastY = scrollY, inited = false, cardRaf = 0;
     /* حرکت کارت‌ها: هر کارت با نرمی و تأخیر کوچک خودش دنبال اسکرول می‌رود و سرعت اسکرول کمی به آن‌ها انعطاف می‌دهد */
     /* اسکرول خودکار: اولین بار که دانش‌آموز به بخش بج‌ها می‌رسد، صفحه با سرعت یکنواخت (شروع و پایان نرم) پایین می‌رود تا حرکت کارت‌ها کامل و موزون دیده شود.
@@ -848,13 +853,13 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       if (!autoDone && !auto && P < .75 && r.top < vh * .85 && dyS > 0 && !root.classList.contains('lock')) startAuto();
       var hk = Math.round(hv * 200); if (hk !== hdKey) { hdKey = hk; hd.style.opacity = hv.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hv) * -24).toFixed(1) + 'px)'; }
       TP = Pa;
-      if (!inited) { inited = true; cards.forEach(function (c) { c.pa = Pa; }); }
+      inited = true;
       TV = Math.max(-.7, Math.min(.7, TV + (y - lastY) / vh * .9)); lastY = y;
       if (!cardRaf) cardRaf = requestAnimationFrame(cardLoop);
     }
     function req() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; upd(); }); }
     addEventListener('scroll', req, { passive: true });
-    addEventListener('resize', function () { var h = probe.offsetHeight || innerHeight; if (innerWidth !== lastW || Math.abs(h - VH) > 150) { lastW = innerWidth; VH = h; geo(); } req(); });
+    addEventListener('resize', function () { var h = probe.offsetHeight || innerHeight; if (innerWidth !== lastW || Math.abs(h - VH) > 150) { lastW = innerWidth; VH = h; root.style.setProperty('--vh', VH + 'px'); geo(); } req(); });
     geo(); upd();
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { track.classList.toggle('off', !es[0].isIntersecting); }, { rootMargin: '120px' }).observe(track);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { geo(); upd(); });
