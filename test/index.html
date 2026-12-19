@@ -25,7 +25,7 @@ html.auto.nolock{overflow:visible}
 html,body{margin:0}
 body{font-family:'Vazirmatn',Tahoma,sans-serif;color:#eef0ff;background:transparent;overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* پس‌زمینه‌ی واحد و ثابت برای کل صفحه: هیچ مرزی بین بخش‌ها دیده نمی‌شود */
-.bg{position:fixed;inset:0;height:var(--vh,100lvh);z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
+.bg{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;min-height:100%;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
 .bg::before{content:"";position:absolute;inset:-25% -10%;background:radial-gradient(55vmax 40vmax at 50% 30%,rgba(139,92,255,.17),transparent 70%),radial-gradient(45vmax 35vmax at 92% 85%,rgba(255,43,214,.11),transparent),radial-gradient(45vmax 35vmax at 8% 65%,rgba(46,242,255,.09),transparent);transform:translateY(calc(var(--sp)*-10vh))}
 .bg::after,.bg i{content:"";position:absolute;inset:-4%}
 .bg::after{background-image:radial-gradient(1.3px 1.3px at 12% 18%,#fffd,transparent),radial-gradient(1.2px 1.2px at 58% 42%,#cfeeffee,transparent),radial-gradient(1.4px 1.4px at 83% 76%,#fffc,transparent),radial-gradient(1.1px 1.1px at 33% 66%,#ffd2f8dd,transparent),radial-gradient(1px 1px at 72% 12%,#fffb,transparent),radial-gradient(1.2px 1.2px at 24% 90%,#bdf6ffcc,transparent);background-size:340px 340px;transform:translate(calc(var(--px,0)*-9px),calc(var(--py,0)*-9px))}
@@ -62,11 +62,11 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 .hd{position:absolute;top:calc(22px + env(safe-area-inset-top));inset-inline:0;text-align:center;z-index:5}
 .hd h2{margin:0;font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-size:clamp(2.3rem,8.5vw,3.4rem);line-height:1.5}
 .hd p{margin:2px 0 0;color:var(--muted);font-size:1rem}
-.albw{position:absolute;inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom) + (100lvh - 100svh));display:flex;justify-content:center}
+.albw{position:absolute;inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:center}
 .alb{position:relative;width:100%;max-width:1060px;height:100%;display:grid;gap:clamp(12px,2vw,22px);grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1.05fr;perspective:1700px;perspective-origin:50% 50%}
-.slot.fin{grid-column:1/-1;justify-self:center;height:100%;aspect-ratio:1/.92}
+.slot.fin{grid-column:1/-1;justify-self:center;align-self:stretch;width:auto;height:100%;max-width:100%;aspect-ratio:1/.92}
 @media(max-width:860px){
-.albw{inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom) + (100lvh - 100svh))}
+.albw{inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom))}
 .alb{gap:14px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr) 1.55fr}
 .slot:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 .alb .ar{height:46%}.alb .fin .ar{height:60%}.alb .fc{padding:8px;gap:4px}.alb .tx b{font-size:.78rem}.alb .pending .tx small{font-size:.66rem;padding:1px 8px}.alb .more{font-size:.7rem}}
@@ -82,11 +82,11 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 .locked .ly{background:linear-gradient(135deg,#4a4f80,#171932 55%,#3c4070)}
 .pending .ly{background:linear-gradient(135deg,#27c9ff,#0a4d86 52%,#1fb8f5)}
 .bk{position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 50% 40%,#1d2150,#090a1e);transform:translateZ(-8px) rotateY(180deg);border:1px solid rgba(255,255,255,.12)}
-.fc{position:absolute;inset:0;border-radius:20px;transform-style:preserve-3d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6svh,12px);padding:12px;color:var(--c1);transform:translateZ(6px);
+.fc{position:absolute;inset:0;border-radius:20px;transform-style:preserve-3d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,calc(var(--vh,100svh) * .016),12px);padding:12px;color:var(--c1);transform:translateZ(6px);
 background:linear-gradient(165deg,#1b1e48,#0b0c22);
 border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px -10px color-mix(in srgb,var(--c1) 30%,transparent)}
 .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.glr{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 55%)}
+.glr{position:absolute;inset:-25%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.16),transparent 58%);transition:opacity .25s var(--ease)}.slot.touching .glr{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.34),rgba(255,255,255,.11) 36%,transparent 66%)}
 .gls{position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);opacity:0}
 .landed .gls{animation:gl 1.2s calc(var(--i,0)*.09s) var(--ease) both}
 @keyframes gl{0%{opacity:1;transform:translateX(-110%)}100%{opacity:0;transform:translateX(110%)}}
@@ -274,7 +274,7 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
   /* فنر نرم برای شیب سه‌بعدی و درخشش: هم رفتن و هم برگشتن با شتاب و بدون پرش */
   var springs = [], sraf = 0, sT = performance.now();
   function spring(el) { var o = { el: el, k: .16, c: { x: 0, y: 0, gx: 50, gy: 0 }, t: { x: 0, y: 0, gx: 50, gy: 0 } }; springs.push(o); return o; }
-  function aim(o, x, y, k) { o.t.x = x; o.t.y = y; o.t.gx = (x + 1) * 50; o.t.gy = (y + 1) * 50; o.k = k; kick(); }
+  function aim(o, x, y, k, gx, gy) { o.t.x = x; o.t.y = y; o.t.gx = ((gx === undefined ? x : gx) + 1) * 50; o.t.gy = ((gy === undefined ? y : gy) + 1) * 50; o.k = k; kick(); }
   function rest(o, k, instant) {
     o.t.x = 0; o.t.y = 0; o.t.gx = 50; o.t.gy = 0; o.k = k;
     if (instant) { o.c.x = o.c.y = 0; o.c.gx = 50; o.c.gy = 0; paint(o); } else kick();
@@ -555,19 +555,53 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       }
       return null;
     }
-    function hoverAt(x, y, k) {
+    function hoverAt(x, y, k, isTouch) {
       var c = cardAt(x, y);
-      if (hov && hov !== c) rest(hov.sp, .07);
+      if (hov && hov !== c) { hov.el.classList.remove('touching'); rest(hov.sp, .07); }
       hov = c;
-      if (c) { var sr = st.getBoundingClientRect(), amp = c.earned ? 1 : .4; aim(c.sp, amp * CL1((x - sr.left - c.cx) / (c.w / 2)), amp * CL1((y - sr.top - c.cy) / (c.h / 2)), k); }
+      if (c) {
+        if (isTouch) c.el.classList.add('touching');
+        var sr = st.getBoundingClientRect(), nx = CL1((x - sr.left - c.cx) / (c.w / 2)), ny = CL1((y - sr.top - c.cy) / (c.h / 2)), amp = c.earned ? 1 : .55;
+        aim(c.sp, amp * nx, amp * ny, k, nx, ny);
+      }
     }
-    function unhover() { if (hov) { rest(hov.sp, .07); hov = null; } }
-    st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16); });
+    function unhover() { if (hov) { hov.el.classList.remove('touching'); rest(hov.sp, .07); hov = null; } }
+    st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16, false); });
     st.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) unhover(); });
-    st.addEventListener('touchstart', function (e) { if (e.touches.length === 1) hoverAt(e.touches[0].clientX, e.touches[0].clientY, .24); }, { passive: true });
-    st.addEventListener('touchmove', function (e) { if (hov && e.cancelable) e.preventDefault(); }, { passive: false });
-    ['touchend', 'touchcancel'].forEach(function (ev) { st.addEventListener(ev, unhover, { passive: true }); });
-    st.addEventListener('click', function (e) { var c = cardAt(e.clientX, e.clientY); if (c && c.earned) openAt(c.i, c.el); });
+    var touchDrag = false, touchTapTimer = 0, touchStartPt = null, touchMoved = false;
+    st.addEventListener('touchstart', function (e) {
+      if (root.classList.contains('lock') || root.classList.contains('auto') || e.touches.length !== 1) return;
+      var t = e.touches[0], c = cardAt(t.clientX, t.clientY);
+      if (!c) { touchDrag = false; return; }
+      touchDrag = true; touchMoved = false; touchStartPt = { x: t.clientX, y: t.clientY };
+      clearTimeout(touchTapTimer);
+      hoverAt(t.clientX, t.clientY, .28, true);
+    }, { passive: true });
+    st.addEventListener('touchmove', function (e) {
+      if (!touchDrag) return;
+      if (e.cancelable) e.preventDefault();
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      if (touchStartPt && (Math.abs(t.clientX - touchStartPt.x) > 8 || Math.abs(t.clientY - touchStartPt.y) > 8)) touchMoved = true;
+      hoverAt(t.clientX, t.clientY, .28, true);
+    }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      st.addEventListener(ev, function () {
+        if (!touchDrag) return;
+        touchDrag = false;
+        if (touchMoved) { unhover(); }
+        else if (hov) {
+          var tapped = hov;
+          clearTimeout(touchTapTimer);
+          touchTapTimer = setTimeout(function () { if (!touchDrag && hov === tapped) unhover(); }, 240);
+        }
+      }, { passive: true });
+    });
+    st.addEventListener('click', function (e) {
+      if (touchMoved) { touchMoved = false; return; }
+      var c = cardAt(e.clientX, e.clientY);
+      if (c && c.earned) openAt(c.i, c.el);
+    });
     app.appendChild(track);
 
     var end = document.createElement('section');
@@ -733,6 +767,18 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     var W = 0, H = 0, RCX = 0, RCY = 0, R = 0, SR = 1;
     function geo() {
       W = st.clientWidth; H = st.clientHeight;
+      var finC = cards[cards.length - 1];
+      if (finC && finC.fin) {
+        finC.el.style.width = '';
+        finC.el.style.height = '';
+        var gRows = getComputedStyle(alb).gridTemplateRows.trim().split(/\s+/);
+        var finH = parseFloat(gRows[gRows.length - 1]) || 0;
+        if (finH > 0) {
+          var finW = Math.min(alb.clientWidth, finH / 0.92);
+          finC.el.style.width = finW.toFixed(1) + 'px';
+          finC.el.style.height = finH.toFixed(1) + 'px';
+        }
+      }
       var ao = off(alb); RCX = ao.x + alb.offsetWidth / 2; RCY = ao.y + alb.offsetHeight / 2;
       cards.forEach(function (c) { var o = off(c.el); c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; c.cx = o.x + c.w / 2; c.cy = o.y + c.h / 2; });
       var tw = Math.min(W * .26, 240); R = tw * 1.2; SR = tw / cards[0].w;
@@ -741,20 +787,31 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
     var VH = probe.offsetHeight || innerHeight, lastW = innerWidth;
     root.style.setProperty('--vh', VH + 'px');
-    var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, hdKey = -1, auto = null, autoDone = RM, allLanded = false, dirDown = true, TP = 0, TV = 0, V = 0, lastY = scrollY, inited = false, cardRaf = 0;
+    var raf = 0, heroIn = hero.querySelector('.hin'), cT = performance.now(), ntKey = -1, hdKey = -1, auto = null, autoDone = RM, allLanded = false, dirDown = true, TP = 0, TV = 0, V = 0, lastY = scrollY, prevP = 0, inited = false, cardRaf = 0;
     /* حرکت کارت‌ها: هر کارت با نرمی و تأخیر کوچک خودش دنبال اسکرول می‌رود و سرعت اسکرول کمی به آن‌ها انعطاف می‌دهد */
     /* اسکرول خودکار: اولین بار که دانش‌آموز به بخش بج‌ها می‌رسد، صفحه با سرعت یکنواخت (شروع و پایان نرم) پایین می‌رود تا حرکت کارت‌ها کامل و موزون دیده شود.
        با لمس، چرخ ماوس یا کلید، فوراً قطع می‌شود. بعد از یک بار، تا زمانی که صفحه دوباره باز نشده تکرار نمی‌شود */
     function stopAuto(done) { if (auto) { cancelAnimationFrame(auto.raf); clearTimeout(auto.tm); auto = null; root.classList.remove('auto', 'nolock'); syncGuard(); } if (done) autoDone = true; }
-    function startAuto() {
+    function startAuto(fromTop) {
       if (auto) return;
+      var vh = VH, trTop = track.getBoundingClientRect().top + scrollY;
+      var pinY = fromTop ? Math.max(0, trTop) : scrollY;
+      if (fromTop && scrollY > pinY) { scrollTo(0, pinY); lastY = pinY; TP = 0; TV = 0; V = 0; cards.forEach(function (c) { c.pa = 0; c.landed = false; c.el.classList.remove('landed'); poseCard(c); }); }
       auto = { raf: 0, tm: 0 }; root.classList.add('auto'); syncGuard();
       auto.tm = setTimeout(function () { stopAuto(true); }, 14000);
       // دو فریم صبر: اینرسی اسکرول دانش‌آموز می‌ایستد و حرکت خودکار از جای ایستاده و با شروع نرم می‌آید (بدون لرزش)
-      auto.raf = requestAnimationFrame(function () { if (auto) auto.raf = requestAnimationFrame(begin); });
+      auto.raf = requestAnimationFrame(function () {
+        if (!auto) return;
+        if (scrollY > pinY + 2) scrollTo(0, pinY);
+        auto.raf = requestAnimationFrame(function () {
+          if (!auto) return;
+          if (scrollY > pinY + 2) scrollTo(0, pinY);
+          begin();
+        });
+      });
       function begin() {
         if (!auto) return;
-        var vh = VH, y0 = scrollY, y1 = track.getBoundingClientRect().top + y0 + .78 * (track.offsetHeight - vh), dist = y1 - y0;
+        var y0 = pinY, y1 = trTop + .78 * (track.offsetHeight - vh), dist = y1 - y0;
         if (dist < 40) { stopAuto(true); return; }
         var dur = Math.max(2.2, Math.min(8.5, dist / (vh * .6))) * 1000, t0 = performance.now(), a = .15, v = 1 / (1 - a), chk = false;
         clearTimeout(auto.tm); auto.tm = setTimeout(function () { stopAuto(true); }, dur + 1500);
@@ -848,19 +905,24 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var r = track.getBoundingClientRect(), t = track.offsetHeight - vh, P = t > 0 ? cl(-r.top / t) : 0;
       var Pa = RM ? 1 : cl(P / .8), hv = RM ? 1 : cl(Pa * 8), dyS = y - lastY;
       if (dyS !== 0) dirDown = dyS > 0;
-      if (!inited && P >= .08) autoDone = true;
+      if (!inited && P >= .45) autoDone = true;
       if (!auto && P >= .75) autoDone = true;
-      if (!autoDone && !auto && P < .75 && r.top < vh * .85 && dyS > 0 && !root.classList.contains('lock')) startAuto();
+      if (!autoDone && !auto && P < .75 && r.top < vh * .85 && dyS > 0 && !root.classList.contains('lock')) {
+        var overshot = prevP < .08 && P >= .12;
+        startAuto(overshot);
+        if (overshot) { P = 0; Pa = 0; hv = 0; }
+      }
+      prevP = P;
       var hk = Math.round(hv * 200); if (hk !== hdKey) { hdKey = hk; hd.style.opacity = hv.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hv) * -24).toFixed(1) + 'px)'; }
       TP = Pa;
       inited = true;
       TV = Math.max(-.7, Math.min(.7, TV + (y - lastY) / vh * .9)); lastY = y;
-      if (!cardRaf) cardRaf = requestAnimationFrame(cardLoop);
+      if (!cardRaf) { cT = performance.now(); cardRaf = requestAnimationFrame(cardLoop); }
     }
     function req() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; upd(); }); }
     addEventListener('scroll', req, { passive: true });
     addEventListener('resize', function () { var h = probe.offsetHeight || innerHeight; if (innerWidth !== lastW || Math.abs(h - VH) > 150) { lastW = innerWidth; VH = h; root.style.setProperty('--vh', VH + 'px'); geo(); } req(); });
-    geo(); upd();
+    geo(); upd(); cards.forEach(poseCard);
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { track.classList.toggle('off', !es[0].isIntersecting); }, { rootMargin: '120px' }).observe(track);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { geo(); upd(); });
     installUI(S);
