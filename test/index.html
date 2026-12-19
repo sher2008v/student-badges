@@ -22,10 +22,10 @@ html{background:var(--bg);scrollbar-gutter:stable;color-scheme:dark;overscroll-b
 html.lock{overflow:hidden}
 html.auto{overflow:hidden}
 html.auto.nolock{overflow:visible}
-html,body{margin:0}
-body{font-family:'Vazirmatn',Tahoma,sans-serif;color:#eef0ff;background:transparent;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;color:#eef0ff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* پس‌زمینه‌ی واحد و ثابت برای کل صفحه: هیچ مرزی بین بخش‌ها دیده نمی‌شود */
-.bg{position:fixed;inset:0;height:var(--vh,100lvh);z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
+.bg{position:fixed;inset:0;width:100%;height:100dvh;min-height:100%;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
 .bg::before{content:"";position:absolute;inset:-25% -10%;background:radial-gradient(55vmax 40vmax at 50% 30%,rgba(139,92,255,.17),transparent 70%),radial-gradient(45vmax 35vmax at 92% 85%,rgba(255,43,214,.11),transparent),radial-gradient(45vmax 35vmax at 8% 65%,rgba(46,242,255,.09),transparent);transform:translateY(calc(var(--sp)*-10vh))}
 .bg::after,.bg i{content:"";position:absolute;inset:-4%}
 .bg::after{background-image:radial-gradient(1.3px 1.3px at 12% 18%,#fffd,transparent),radial-gradient(1.2px 1.2px at 58% 42%,#cfeeffee,transparent),radial-gradient(1.4px 1.4px at 83% 76%,#fffc,transparent),radial-gradient(1.1px 1.1px at 33% 66%,#ffd2f8dd,transparent),radial-gradient(1px 1px at 72% 12%,#fffb,transparent),radial-gradient(1.2px 1.2px at 24% 90%,#bdf6ffcc,transparent);background-size:340px 340px;transform:translate(calc(var(--px,0)*-9px),calc(var(--py,0)*-9px))}
@@ -62,17 +62,18 @@ h1 .nm{font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-s
 .hd{position:absolute;top:calc(22px + env(safe-area-inset-top));inset-inline:0;text-align:center;z-index:5}
 .hd h2{margin:0;font-family:'Dooran','Vazirmatn',Tahoma,sans-serif;font-weight:400;font-size:clamp(2.3rem,8.5vw,3.4rem);line-height:1.5}
 .hd p{margin:2px 0 0;color:var(--muted);font-size:1rem}
-.albw{position:absolute;inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom) + (100lvh - 100svh));display:flex;justify-content:center}
+.albw{position:absolute;inset:calc(160px + env(safe-area-inset-top)) clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:center}
 .alb{position:relative;width:100%;max-width:1060px;height:100%;display:grid;gap:clamp(12px,2vw,22px);grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1.05fr;perspective:1700px;perspective-origin:50% 50%}
 .slot.fin{grid-column:1/-1;justify-self:center;height:100%;aspect-ratio:1/.92}
 @media(max-width:860px){
-.albw{inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom) + (100lvh - 100svh))}
+.albw{inset:calc(128px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom))}
 .alb{gap:14px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr) 1.55fr}
 .slot:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 .alb .ar{height:46%}.alb .fin .ar{height:60%}.alb .fc{padding:8px;gap:4px}.alb .tx b{font-size:.78rem}.alb .pending .tx small{font-size:.66rem;padding:1px 8px}.alb .more{font-size:.7rem}}
 @media(max-height:720px){.hd h2{font-size:2rem}.albw{inset-block-start:calc(104px + env(safe-area-inset-top))}}
 .slot{--c1:var(--neon);position:relative;touch-action:pan-y;min-width:0;min-height:0;transform-style:preserve-3d;will-change:transform;--asm:1;--rot:80}
 .slot.fin{--c1:var(--gold)}
+.slot.fin.landed{transform:scale(1.06)}
 .slot.landed{will-change:auto}
 .tl{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1300px)}
 .alb.flat{transform-style:flat}
@@ -471,8 +472,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     }
     document.title = 'افتخارات ' + S.name;
     try { history.scrollRestoration = 'manual'; } catch (e) { }
-    var touchedUser = false;
-    ['touchstart', 'wheel', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { touchedUser = true; }, { passive: true }); });
+    var touchedUser = false, userScrollIntent = false;
+    ['touchstart', 'wheel', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { touchedUser = true; userScrollIntent = true; }, { passive: true }); });
     (function keepTop(n) { if (!touchedUser && scrollY > 0) scrollTo(0, 0); if (n < 12) setTimeout(function () { keepTop(n + 1); }, 60); })(0);
     var snb = $('snd');
     snb.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="v" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>';
@@ -545,7 +546,8 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       alb.appendChild(slot);
       cards.push({ el: slot, sp: sp, i: i, fin: isF, base: i * 360 / (N - 1), cx: 0, cy: 0, w: 0, h: 0, landed: false, pa: 0, nw: earned && isNew((S.dates || {})[id]), earned: earned });
     });
-    // لمس و موس برای همه‌ی کارت‌ها (از جمله بج نهایی) یک‌جا مدیریت می‌شود. لمس با رویدادهای touch است تا وقتی مرورگر اسکرول را شروع می‌کند قطع نشود
+    // لمس و موس برای همه‌ی کارت‌ها (از جمله بج نهایی) یک‌جا مدیریت می‌شود.
+    // برای لمس از Pointer Events و capture استفاده می‌کنیم تا WebViewهای اندروید حرکت را به اسکرول صفحه واگذار نکنند.
     var hov = null, CL1 = function (v) { return Math.max(-1, Math.min(1, v)); };
     function cardAt(x, y) {
       var sr = st.getBoundingClientRect(), px = x - sr.left, py = y - sr.top;
@@ -564,10 +566,31 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
     function unhover() { if (hov) { rest(hov.sp, .07); hov = null; } }
     st.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) hoverAt(e.clientX, e.clientY, .16); });
     st.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !root.classList.contains('lock')) unhover(); });
-    st.addEventListener('touchstart', function (e) { if (e.touches.length === 1) hoverAt(e.touches[0].clientX, e.touches[0].clientY, .24); }, { passive: true });
-    st.addEventListener('touchmove', function (e) { if (hov && e.cancelable) e.preventDefault(); }, { passive: false });
-    ['touchend', 'touchcancel'].forEach(function (ev) { st.addEventListener(ev, unhover, { passive: true }); });
-    st.addEventListener('click', function (e) { var c = cardAt(e.clientX, e.clientY); if (c && c.earned) openAt(c.i, c.el); });
+    var activePointer = null, pointerMoved = false, suppressClickUntil = 0;
+    st.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || root.classList.contains('lock')) return;
+      var c = cardAt(e.clientX, e.clientY);
+      if (!c) return;
+      activePointer = e.pointerId; pointerMoved = false;
+      try { st.setPointerCapture(e.pointerId); } catch (x) { }
+      if (e.cancelable) e.preventDefault();
+      hoverAt(e.clientX, e.clientY, .24);
+    }, { passive: false });
+    st.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== activePointer || e.pointerType === 'mouse') return;
+      pointerMoved = true;
+      if (e.cancelable) e.preventDefault();
+      hoverAt(e.clientX, e.clientY, .24);
+    }, { passive: false });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) {
+      st.addEventListener(ev, function (e) {
+        if (activePointer !== null && (!e.pointerId || e.pointerId === activePointer)) {
+          if (pointerMoved) suppressClickUntil = performance.now() + 350;
+          activePointer = null; pointerMoved = false; unhover();
+        }
+      }, { passive: true });
+    });
+    st.addEventListener('click', function (e) { if (performance.now() < suppressClickUntil) return; var c = cardAt(e.clientX, e.clientY); if (c && c.earned) openAt(c.i, c.el); });
     app.appendChild(track);
 
     var end = document.createElement('section');
@@ -848,9 +871,9 @@ footer{padding:34px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
       var r = track.getBoundingClientRect(), t = track.offsetHeight - vh, P = t > 0 ? cl(-r.top / t) : 0;
       var Pa = RM ? 1 : cl(P / .8), hv = RM ? 1 : cl(Pa * 8), dyS = y - lastY;
       if (dyS !== 0) dirDown = dyS > 0;
-      if (!inited && P >= .08) autoDone = true;
+      if (!inited && P >= .08 && userScrollIntent) autoDone = true;
       if (!auto && P >= .75) autoDone = true;
-      if (!autoDone && !auto && P < .75 && r.top < vh * .85 && dyS > 0 && !root.classList.contains('lock')) startAuto();
+      if (!autoDone && !auto && userScrollIntent && P < .75 && r.top < vh * .85 && dyS > 0 && !root.classList.contains('lock')) startAuto();
       var hk = Math.round(hv * 200); if (hk !== hdKey) { hdKey = hk; hd.style.opacity = hv.toFixed(3); hd.style.transform = 'translateY(' + ((1 - hv) * -24).toFixed(1) + 'px)'; }
       TP = Pa;
       inited = true;
